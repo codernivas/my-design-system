@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design System Preview</title>
+    <link rel="stylesheet" href="../dist/css/design-system.css" />
+  </head>
+  <body>
+    <main class="theme-preview" data-theme="light">
+      <h1 class="ds-heading">Design System Theme Preview</h1>
+
+      <div class="theme-controls">
+        <button class="ds-btn ds-btn--primary" data-set-theme="light">
+          Light
+        </button>
+
+        <button class="ds-btn ds-btn--secondary" data-set-theme="dark">
+          Dark
+        </button>
+
+        <button class="ds-btn ds-btn--outline" data-set-theme="dune">
+          Dune
+        </button>
+      </div>
+
+      <section class="ds-card">
+        <header class="ds-card__header">
+          <h2 class="ds-card__title">Sample Employee Card</h2>
+        </header>
+
+        <div class="ds-card__body">
+          <p class="ds-text">Name: Alex Johnson</p>
+          <p class="ds-text">Role: Software Developer</p>
+
+          <div class="ds-form-group">
+            <label class="ds-label" for="employee-email">Email</label>
+            <input
+              id="employee-email"
+              class="ds-input"
+              placeholder="Enter email"
+            />
+          </div>
+
+          <button class="ds-btn ds-btn--primary">Submit</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const preview = document.querySelector(".theme-preview");
+
+      document.querySelectorAll("[data-set-theme]").forEach((button) => {
+        button.addEventListener("click", () => {
+          preview.setAttribute("data-theme", button.dataset.setTheme);
+        });
+      });
+    </script>
+  </body>
+</html>

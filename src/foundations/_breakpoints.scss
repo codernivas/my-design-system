@@ -1,0 +1,33 @@
+
+@use "sass:map";
+
+// Breakpoint configuration
+$ds-breakpoints: (
+  mobile: 576px,
+  tablet: 768px,
+  laptop: 1024px,
+  desktop: 1280px,
+  wide: 1440px
+);
+
+// Minimum-width media query
+@mixin ds-up($device) {
+  @if map.has-key($ds-breakpoints, $device) {
+    @media (min-width: map.get($ds-breakpoints, $device)) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint: #{$device}";
+  }
+}
+
+// Maximum-width media query
+@mixin ds-down($device) {
+  @if map.has-key($ds-breakpoints, $device) {
+    @media (max-width: map.get($ds-breakpoints, $device) - 1px) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint: #{$device}";
+  }
+}
