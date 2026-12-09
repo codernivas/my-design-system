@@ -1,14 +1,1 @@
-
-/* =================================
-   DESIGN SYSTEM - MAIN ENTRY
-================================= */
-
-/* 1. Foundations */
-@use "./foundations";
-
-/* 2. Themes */
-@use "./themes";
-
-/* 3. Components */
-@use "./components/buttons/buttons";
-
+@import "./core/all";

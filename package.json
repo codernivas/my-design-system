@@ -1,32 +1,22 @@
-
 {
   "name": "nivas-design-system",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Reusable HTML and SCSS Design System with Light, Dark and Dune themes",
-  "keywords": [
-    "design-system",
-    "scss",
-    "css",
-    "gulp",
-    "react",
-    "ui-components",
-    "themes"
-  ],
-  "license": "MIT",
-  "style": "dist/css/design-system.css",
-  "sass": "dist/scss/index.scss",
-  "files": [
-    "dist",
-    "README.md",
-    "LICENSE"
-  ],
-  "exports": {
-    "./css": "./dist/css/design-system.min.css",
-    "./scss": "./dist/scss/index.scss"
-  },
+  "main": "index.js",
+  "license": "ISC",
+
   "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1", 
     "build": "gulp build",
     "watch": "gulp watch",
-    "clean": "gulp clean"
+    "clean": "gulp clean",
+    "gulp":"gulp"
+  },
+  "devDependencies": {
+    "gulp": "^5.0.1",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-rename": "^2.1.0",
+    "gulp-sass": "^6.0.1",
+    "sass": "^1.108.2"
   }
 }
