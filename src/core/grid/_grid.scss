@@ -1,0 +1,40 @@
+.ds-row {
+  @include row();
+
+  &__reverse {
+    @extend .ds-row;
+    flex-direction: row-reverse;
+
+    &--sm-down {
+      @include breakpoint(sm-down) {
+        flex-direction: column-reverse;
+        flex-wrap: nowrap;
+      }
+    }
+    &--xs {
+      @include breakpoint(xs) {
+        flex-direction: column-reverse;
+        flex-wrap: nowrap;
+      }
+    }
+  }
+  &__column {
+    flex-direction: column;
+  }
+}
+
+.ds-column {
+  @include col();
+
+  &__reverse {
+    &--xs {
+      @include breakpoint(xs) {
+        flex-direction: column-reverse;
+      }
+    }
+  }
+}
+
+.ds-no-gutter {
+  padding: 0 !important;
+}

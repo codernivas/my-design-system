@@ -1,0 +1,9 @@
+.ds-z { 
+ $z-index-values: (1, 2, 3, 9, 10, 12, 99, 100, 998, 999, 1000, 1010, 2003, 2004, 2007, 9999, 99999); 
+
+ @each $value in $z-index-values { 
+ &-#{$value} { 
+ z-index: $value !important; 
+ } 
+ } 
+}

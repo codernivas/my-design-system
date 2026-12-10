@@ -1,0 +1,14 @@
+@mixin margin($top: null, $right: null, $bottom: null, $left: null) {
+  @if ($top) {
+    margin-top: $top !important;
+  }
+  @if ($right) {
+    margin-right: $right !important;
+  }
+  @if ($bottom) {
+    margin-bottom: $bottom !important;
+  }
+  @if ($left) {
+    margin-left: $left !important;
+  }
+}

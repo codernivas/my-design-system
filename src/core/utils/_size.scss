@@ -1,0 +1,25 @@
+
+.w { 
+ @each $i in $var-width-values { 
+ &-#{$i} { 
+ @include size(#{$i}+'px', #{$i}+'px'); 
+ } 
+ } 
+} 
+
+.w-auto { 
+ width: auto !important; 
+
+ @include breakpoint(xs) { 
+ width: auto !important; 
+ } 
+} 
+
+.w-p { 
+ @each $i in $var-width-percentage-values { 
+ &-#{$i} { 
+ @include size(#{$i}+'%', #{$i}+'%'); 
+ } 
+ } 
+} 
+

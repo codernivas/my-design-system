@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DS Avatar Component</title>
+
+  <link rel="stylesheet" href="../../../dist/css/index.min.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 32px;
+      background: var(--ds-color-background, #ffffff);
+    }
+
+    .demo-section {
+      margin-bottom: 36px;
+    }
+
+    .demo-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .demo-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .demo-item {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .demo-label {
+      font-size: 12px;
+    }
+
+    .demo-icon {
+      width: 16px;
+      height: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>DS Avatar Component</h1>
+
+  <!-- ================================= -->
+  <!-- AVATAR SIZES -->
+  <!-- ================================= -->
+
+  <section class="demo-section">
+    <div class="demo-title">1. Avatar Sizes</div>
+
+    <div class="demo-row">
+
+      <div class="demo-item">
+        <div class="ds-avatar ds-avatar--xxsmall ds-avatar--primary">
+          <span class="ds-avatar__initials">NB</span>
+        </div>
+        <span class="demo-label">XXSmall</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="ds-avatar ds-avatar--xsmall ds-avatar--primary">
+          <span class="ds-avatar__initials">NB</span>
+        </div>
+        <span class="demo-label">XSmall</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="ds-avatar ds-avatar--small ds-avatar--primary">
+          <span class="ds-avatar__initials">NB</span>
+        </div>
+        <span class="demo-label">Small</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="ds-avatar ds-avatar--medium ds-avatar--primary">
+          <span class="ds-avatar__initials">NB</span>
+        </div>
+        <span class="demo-label">Medium</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="ds-avatar ds-avatar--large ds-avatar--primary">
+          <span class="ds-avatar__initials">NB</span>
+        </div>
+        <span class="demo-label">Large</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="ds-avatar ds-avatar--xlarge ds-avatar--primary">
+          <span class="ds-avatar__initials">NB</span>
+        </div>
+        <span class="demo-label">XLarge</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================= -->
+  <!-- IMAGE AVATAR -->
+  <!-- ================================= -->
+
+  <section class="demo-section">
+    <div class="demo-title">2. Image Avatar</div>
+
+    <div class="demo-row">
+
+      <div class="ds-avatar ds-avatar--xlarge">
+        <img class="ds-avatar__image"
+          src="https://i.pravatar.cc/150?img=12"
+          alt="User profile">
+      </div>
+
+      <div class="ds-avatar ds-avatar--large">
+        <img class="ds-avatar__image"
+          src="https://i.pravatar.cc/150?img=32"
+          alt="User profile">
+      </div>
+
+      <div class="ds-avatar ds-avatar--medium">
+        <img class="ds-avatar__image"
+          src="https://i.pravatar.cc/150?img=45"
+          alt="User profile">
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================= -->
+  <!-- COLOR VARIANTS -->
+  <!-- ================================= -->
+
+  <section class="demo-section">
+    <div class="demo-title">3. Color Variants</div>
+
+    <div class="demo-row">
+
+      <div class="ds-avatar ds-avatar--large ds-avatar--primary">NB</div>
+      <div class="ds-avatar ds-avatar--large ds-avatar--secondary">NB</div>
+      <div class="ds-avatar ds-avatar--large ds-avatar--success">NB</div>
+      <div class="ds-avatar ds-avatar--large ds-avatar--warning">NB</div>
+      <div class="ds-avatar ds-avatar--large ds-avatar--danger">NB</div>
+      <div class="ds-avatar ds-avatar--large ds-avatar--dark">NB</div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================= -->
+  <!-- AVATAR GROUP -->
+  <!-- ================================= -->
+
+  <section class="demo-section">
+    <div class="demo-title">4. Grouped Avatar - Default Gap</div>
+
+    <div class="ds-avatar-group ds-avatar-group--gap-8">
+
+      <div class="ds-avatar ds-avatar--large ds-avatar--primary">NB</div>
+      <div class="ds-avatar ds-avatar--large ds-avatar--success">AB</div>
+      <div class="ds-avatar ds-avatar--large ds-avatar--warning">RK</div>
+      <div class="ds-avatar ds-avatar--large ds-avatar--danger">SK</div>
+
+    </div>
+  </section>
+
+
+  <section class="demo-section">
+    <div class="demo-title">5. Grouped Avatar - Overlap</div>
+
+    <div class="ds-avatar-group ds-avatar-group--overlap">
+
+      <div class="ds-avatar ds-avatar--large ds-avatar--primary">NB</div>
+      <div class="ds-avatar ds-avatar--large ds-avatar--success">AB</div>
+      <div class="ds-avatar ds-avatar--large ds-avatar--warning">RK</div>
+      <div class="ds-avatar ds-avatar--large ds-avatar--danger">SK</div>
+
+    </div>
+  </section>
+
+
+  <section class="demo-section">
+    <div class="demo-title">6. Grouped Avatar - Custom Overlap</div>
+
+    <div class="demo-row">
+
+      <div class="ds-avatar-group ds-avatar-group--overlap-8">
+        <div class="ds-avatar ds-avatar--large ds-avatar--primary">NB</div>
+        <div class="ds-avatar ds-avatar--large ds-avatar--success">AB</div>
+        <div class="ds-avatar ds-avatar--large ds-avatar--warning">RK</div>
+      </div>
+
+      <div class="ds-avatar-group ds-avatar-group--overlap-16">
+        <div class="ds-avatar ds-avatar--large ds-avatar--primary">NB</div>
+        <div class="ds-avatar ds-avatar--large ds-avatar--success">AB</div>
+        <div class="ds-avatar ds-avatar--large ds-avatar--warning">RK</div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================= -->
+  <!-- STATUS INDICATORS -->
+  <!-- ================================= -->
+
+  <section class="demo-section">
+    <div class="demo-title">7. Avatar Status Indicators</div>
+
+    <div class="demo-row">
+
+      <div class="ds-avatar ds-avatar--xlarge ds-avatar--primary">
+        NB
+        <span class="ds-avatar__status ds-avatar__status--online ds-avatar__status--bottom-right"></span>
+      </div>
+
+      <div class="ds-avatar ds-avatar--xlarge ds-avatar--primary">
+        NB
+        <span class="ds-avatar__status ds-avatar__status--offline ds-avatar__status--bottom-right"></span>
+      </div>
+
+      <div class="ds-avatar ds-avatar--xlarge ds-avatar--primary">
+        NB
+        <span class="ds-avatar__status ds-avatar__status--busy ds-avatar__status--bottom-right"></span>
+      </div>
+
+      <div class="ds-avatar ds-avatar--xlarge ds-avatar--primary">
+        NB
+        <span class="ds-avatar__status ds-avatar__status--away ds-avatar__status--bottom-right"></span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================= -->
+  <!-- ALL STATUS DIRECTIONS -->
+  <!-- ================================= -->
+
+  <section class="demo-section">
+    <div class="demo-title">8. Status - All Directions</div>
+
+    <div class="demo-row">
+
+      <div class="ds-avatar ds-avatar--large ds-avatar--primary">
+        NB
+        <span class="ds-avatar__status ds-avatar__status--online ds-avatar__status--top-left"></span>
+      </div>
+
+      <div class="ds-avatar ds-avatar--large ds-avatar--primary">
+        NB
+        <span class="ds-avatar__status ds-avatar__status--online ds-avatar__status--top-right"></span>
+      </div>
+
+      <div class="ds-avatar ds-avatar--large ds-avatar--primary">
+        NB
+        <span class="ds-avatar__status ds-avatar__status--online ds-avatar__status--bottom-left"></span>
+      </div>
+
+      <div class="ds-avatar ds-avatar--large ds-avatar--primary">
+        NB
+        <span class="ds-avatar__status ds-avatar__status--online ds-avatar__status--bottom-right"></span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================= -->
+  <!-- ICON / BADGE INDICATORS -->
+  <!-- ================================= -->
+
+  <section class="demo-section">
+    <div class="demo-title">9. Icon / Notification Badge</div>
+
+    <div class="demo-row">
+
+      <div class="ds-avatar ds-avatar--xlarge ds-avatar--primary">
+        NB
+        <span class="ds-avatar__badge ds-avatar__badge--top-left">!</span>
+      </div>
+
+      <div class="ds-avatar ds-avatar--xlarge ds-avatar--primary">
+        NB
+        <span class="ds-avatar__badge ds-avatar__badge--top-right ds-avatar__badge--success">✓</span>
+      </div>
+
+      <div class="ds-avatar ds-avatar--xlarge ds-avatar--primary">
+        NB
+        <span class="ds-avatar__badge ds-avatar__badge--bottom-left ds-avatar__badge--warning">!</span>
+      </div>
+
+      <div class="ds-avatar ds-avatar--xlarge ds-avatar--primary">
+        NB
+        <span class="ds-avatar__badge ds-avatar__badge--bottom-right ds-avatar__badge--danger">3</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================= -->
+  <!-- AVATAR WITH USER DETAILS -->
+  <!-- ================================= -->
+
+  <section class="demo-section">
+    <div class="demo-title">10. Avatar With User Details</div>
+
+    <div class="ds-avatar-wrapper">
+
+      <div class="ds-avatar ds-avatar--large ds-avatar--primary">
+        NB
+        <span class="ds-avatar__status ds-avatar__status--online ds-avatar__status--bottom-right"></span>
+      </div>
+
+      <div class="ds-avatar__content">
+        <span class="ds-avatar__name">Nivas BN</span>
+        <span class="ds-avatar__description">Available</span>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

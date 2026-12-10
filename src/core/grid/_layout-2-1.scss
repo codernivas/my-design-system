@@ -1,0 +1,48 @@
+.ds-layout-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+
+    @include breakpoint(sm){
+        body:has(.ds-floating-nav) &{
+            padding-bottom: 120px;
+        }
+    }
+    &__header {
+        flex: 0 0 100%;
+        min-width: 0;
+    }
+    &__main{
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    &__aside{
+        flex: 0 0 var(--ds-layout-aside,258px);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        position: sticky;
+        top: 24px;
+    }
+
+    @include breakpoint(sm-down){
+        padding-bottom: 24px;
+        display: grid;
+        grid-template-columns: minmax(0 ,1fr);
+        grid-template-areas: var(--ds-layout-areas-sm-down);
+        gap: 16px;
+
+        &__main,&__aside{
+            display: contents;
+        }
+
+        [data-area]{
+            grid-area: #{"attr(data-area type(<custom-ident>))"};
+        }
+    }
+}

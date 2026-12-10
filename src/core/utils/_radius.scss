@@ -1,0 +1,51 @@
+-- .ds-border-radius {
+  @each $i in $ds-spacing-values {
+    &-#{$i} {
+      border-radius: #{$i}+ "px !important";
+    }
+
+    &__top-left--#{$i} {
+      html[dir="ltr"] & {
+        @include border-radius(#{$i}+ "px", null, null, null);
+      }
+
+      html[dir="rtl"] & {
+        @include border-radius(null, #{$i}+ "px", null, null);
+      }
+    }
+
+    &__top-right--#{$i} {
+      html[dir="ltr"] & {
+        @include border-radius(null, #{$i}+ "px", null, null);
+      }
+
+      html[dir="rtl"] & {
+        @include border-radius(#{$i}+ "px", null, null, null);
+      }
+    }
+
+    &__bottom-right--#{$i} {
+      html[dir="ltr"] & {
+        @include border-radius(null, null, #{$i}+ "px", null);
+      }
+
+      html[dir="rtl"] & {
+        @include border-radius(null, null, null, #{$i}+ "px");
+      }
+    }
+
+    &__bottom-left--#{$i} {
+      html[dir="ltr"] & {
+        @include border-radius(null, null, null, #{$i}+ "px");
+      }
+
+      html[dir="rtl"] & {
+        @include border-radius(null, null, #{$i}+ "px", null);
+      }
+    }
+  }
+
+  &-full {
+    border-radius: $var-border-radius-full !important;
+  }
+}

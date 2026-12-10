@@ -1,0 +1,52 @@
+@mixin breakpoint($media) {
+  @if $media ==xs-small-only {
+    @media #{$breakpoint-xs-small-only} {
+      @content;
+    }
+  }
+  @if $media ==xs {
+    @media #{$breakpoint-xs-only} {
+      @content;
+    }
+  } @else if $media ==sm {
+    @media #{$breakpoint-md-up} {
+      @content;
+    }
+  } @else if $media ==sm-only {
+    @media #{$breakpoint-sm-only} {
+      @content;
+    }
+  } @else if $media ==sm-down {
+    @media #{$breakpoint-sm-down} {
+      @content;
+    }
+  } @else if $media ==md {
+    @media #{$breakpoint-sm-up} {
+      @content;
+    }
+  } @else if $media ==md-only {
+    @media #{$breakpoint-md-only} {
+      @content;
+    }
+  } @else if $media ==md-down {
+    @media #{$breakpoint-md-down} {
+      @content;
+    }
+  } @else if $media ==lg {
+    @media #{$breakpoint-lg-up} {
+      @content;
+    }
+  } @else if $media ==lg-only {
+    @media #{$breakpoint-lg-only} {
+      @content;
+    }
+  } @else if $media ==xl {
+    @media #{$breakpoint-xl-up} {
+      @content;
+    }
+  } @else if $media ==md-up-small {
+    @media #{$breakpoint-md-up-small} {
+      @content;
+    }
+  }
+}

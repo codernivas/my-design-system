@@ -1,0 +1,27 @@
+@mixin ds-direction($property, $ltr-value, $rtl-value) {
+  [dir="ltr"] & {
+    #{$property}: $ltr-value;
+  }
+
+  [dir="rtl"] & {
+    #{$property}: $rtl-value;
+  }
+}
+
+@mixin ds-position($property, $position, $value) {
+  @if $position == "left" {
+    [dir="ltr"] & {
+      #{$property}-#{$position}: $value;
+    }
+    [dir="rtl"] & {
+      #{$property}-#{'right'}: $value;
+    }
+  } @else if $position == "right" {
+    [dir="ltr"] & {
+      #{$property}-#{$position}: $value;
+    }
+    [dir="rtl"] & {
+      #{$property}-#{'left'}: $value;
+    }
+  }
+}
