@@ -1,0 +1,41 @@
+ .ey-gap { 
+ @each $i in $ey-spacing-values { 
+ &--#{$i} { 
+ @include gap(#{$i}+'px', #{$i}+'px'); 
+ } 
+
+ &__row-gap--#{$i} { 
+ @include gap(#{$i}+'px', null); 
+ } 
+
+ &__column-gap--#{$i} { 
+ @include gap(null, #{$i}+'px'); 
+ } 
+ } 
+
+ &--unset { 
+ gap: unset; 
+ } 
+
+ &-xs { 
+ @include breakpoint(xs) { 
+ @each $i in $ey-spacing-values { 
+ &--#{$i} { 
+ @include gap(#{$i}+'px', #{$i}+'px'); 
+ } 
+
+ &__row-gap--#{$i} { 
+ @include gap(#{$i}+'px', null); 
+ } 
+
+ &__column-gap--#{$i} { 
+ @include gap(null, #{$i}+'px'); 
+ } 
+ } 
+
+ &--unset { 
+ gap: unset; 
+ } 
+ } 
+ } 
+} 

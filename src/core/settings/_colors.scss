@@ -1,15 +1,248 @@
-:root,
-[data-theme="light"] {
+// :root,
+// [data-theme="light"] {
     
-    //Brand
-    --ds-color-brand-0:  #EFEFFE;
-    --ds-color-brand-100: #D9D8FD;
-    --ds-color-brand-200: #BBB9FB;
-    --ds-color-brand-300: #9C99F9;
-    --ds-color-brand-400: #7E7AF7;
-    --ds-color-brand-500: #625DF5;
-    --ds-color-brand-600: #534FD0;
-    --ds-color-brand-700: #4642AE;
-    --ds-color-brand-800: #4642AE;
-    --ds-color-brand-900: #2C2A6E;
+//     //Brand
+//     --ey-color-brand-0:  #EFEFFE;
+//     --ey-color-brand-100: #D9D8FD;
+//     --ey-color-brand-200: #BBB9FB;
+//     --ey-color-brand-300: #9C99F9;
+//     --ey-color-brand-400: #7E7AF7;
+//     --ey-color-brand-500: #625DF5;
+//     --ey-color-brand-600: #534FD0;
+//     --ey-color-brand-700: #4642AE;
+//     --ey-color-brand-800: #4642AE;
+//     --ey-color-brand-900: #2C2A6E;
+// }
+
+:root, 
+[data-theme="light"] { 
+ // Neutral 
+ --ey-color-neutral-25: #FAFAFA; 
+ --ey-color-neutral-50: #F9FAFB; 
+ --ey-color-neutral-75: #EFF1F3; 
+ --ey-color-neutral-100: #E5E7EB; 
+ --ey-color-neutral-200: #D1D5DB; 
+ --ey-color-neutral-300: #C4C8CF; 
+ --ey-color-neutral-400: #9CA3AF; 
+ --ey-color-neutral-500: #6B7280; 
+ --ey-color-neutral-600: #4B5563; 
+ --ey-color-neutral-700: #374151; 
+ --ey-color-neutral-800: #1F2937; 
+ --ey-color-neutral-900: #111827; 
+
+ // Grey (untinted) 
+ --ey-color-grey-100: #E9E9E9; 
+ --ey-color-grey-300: #CECECE; 
+ --ey-color-grey-900: #212121; 
+
+ // Stone 
+ --ey-color-stone-50: #F3F1EC; 
+
+ --ey-color-gold-25: #FFFEFB; 
+ --ey-color-gold-50: #FEF9EE; 
+ --ey-color-gold-100: #EDE2D0; 
+ --ey-color-gold-200: #DEC39B; 
+ --ey-color-gold-300: #C8AA7F; 
+ --ey-color-gold-400: #B8935A; 
+ --ey-color-gold-500: #B08747; 
+ --ey-color-gold-550: #AA824A; 
+ --ey-color-gold-600: #996F2A; 
+ --ey-color-gold-700: #826332; 
+ --ey-color-gold-800: #6C5128; 
+ --ey-color-gold-900: #56411F; 
+
+ // Silver 
+ --ey-color-silver-700: #8891A5; 
+
+ // Dark Blue 
+ --ey-color-dark-blue-50: #E8EFF2; 
+ --ey-color-dark-blue-100: #CDDCE4; 
+ --ey-color-dark-blue-200: #9CB9C9; 
+ --ey-color-dark-blue-300: #6A95AE; 
+ --ey-color-dark-blue-400: #456577; 
+ --ey-color-dark-blue-400-muted: #506774; 
+ --ey-color-dark-blue-500: #2E4755; 
+ --ey-color-dark-blue-600: #263A46; 
+ --ey-color-dark-blue-700: #1B2932; 
+ --ey-color-dark-blue-800: #121C21; 
+ --ey-color-dark-blue-900: #090E11; 
+ --ey-color-dark-blue-950: #08151D; 
+
+ // Desert Sunrise 
+ --ey-color-desert-sunrise-50: #FFFBF5; 
+ --ey-color-desert-sunrise-100: #FFE7C6; 
+ --ey-color-desert-sunrise-200: #FFD69F; 
+ --ey-color-desert-sunrise-300: #FFC575; 
+ --ey-color-desert-sunrise-400: #FFB33F; 
+ --ey-color-desert-sunrise-500: #FEAA00; 
+ --ey-color-desert-sunrise-600: #DD9300; 
+ --ey-color-desert-sunrise-700: #BD7D00; 
+ --ey-color-desert-sunrise-800: #9E6800; 
+ --ey-color-desert-sunrise-900: #805300; 
+
+ // Liwa Orange 
+ --ey-color-liwa-orange-50: #FFF7F5; 
+ --ey-color-liwa-orange-100: #FFD1C5; 
+ --ey-color-liwa-orange-200: #FFB29E; 
+ --ey-color-liwa-orange-300: #FA9278; 
+ --ey-color-liwa-orange-400: #F4704F; 
+ --ey-color-liwa-orange-500: #F05D38; 
+ --ey-color-liwa-orange-600: #D1502F; 
+ --ey-color-liwa-orange-700: #B24327; 
+ --ey-color-liwa-orange-800: #95371F; 
+ --ey-color-liwa-orange-900: #782A17; 
+
+ //Saadiyat Blue 
+ --ey-color-saadiyat-blue-50: #F4FAFB; 
+ --ey-color-saadiyat-blue-100: #C4E3E8; 
+ --ey-color-saadiyat-blue-200: #9BD0D8; 
+ --ey-color-saadiyat-blue-300: #70BDC9; 
+ --ey-color-saadiyat-blue-400: #3BAABA; 
+ --ey-color-saadiyat-blue-500: #00A1B2; 
+ --ey-color-saadiyat-blue-600: #008B9A; 
+ --ey-color-saadiyat-blue-700: #007683; 
+ --ey-color-saadiyat-blue-800: #00626D; 
+ --ey-color-saadiyat-blue-900: #004E57; 
+
+ //Mangrove Green 
+ --ey-color-mangrove-green-50: #E6EDEA; 
+ --ey-color-mangrove-green-75: #D8E7D6; 
+ --ey-color-mangrove-green-100: #B3C3BC; 
+ --ey-color-mangrove-green-200: #839E93; 
+ --ey-color-mangrove-green-300: #54796A; 
+ --ey-color-mangrove-green-400: #235741; 
+ --ey-color-mangrove-green-500: #193D2E; 
+ --ey-color-mangrove-green-600: #003C23; 
+ --ey-color-mangrove-green-700: #00321D; 
+ --ey-color-mangrove-green-800: #002A19; 
+ --ey-color-mangrove-green-900: #002314; 
+
+ // Primary 
+ --ey-color-primary-50: #F2F1FF; 
+ --ey-color-primary-500: #4A3AFF; 
+
+ // Success 
+ --ey-color-success-50: #C7FADA; 
+ --ey-color-success-100: #8FF4B4; 
+ --ey-color-success-200: #57EF8F; 
+ --ey-color-success-300: #1FEA6A; 
+ --ey-color-success-400: #12BD51; 
+ --ey-color-success-500: #0C8839; 
+ --ey-color-success-600: #0B7030; 
+ --ey-color-success-700: #074B20; 
+ --ey-color-success-800: #042510; 
+ --ey-color-success-900: #031C0C; 
+ --ey-color-success-1000: #32A548; 
+
+ // Destructive 
+ --ey-color-destructive-50: #FDE7E7; 
+ --ey-color-destructive-100: #FBD0D0; 
+ --ey-color-destructive-200: #F89B9B; 
+ --ey-color-destructive-300: #F46C6C; 
+ --ey-color-destructive-400: #F13C3C; 
+ --ey-color-destructive-500: #E51111; 
+ --ey-color-destructive-600: #B90E0E; 
+ --ey-color-destructive-700: #8A0A0A; 
+ --ey-color-destructive-800: #5A0707; 
+ --ey-color-destructive-900: #2F0404; 
+
+ // Warning 
+ --ey-color-warning-50: #FEF4EB; 
+ --ey-color-warning-100: #FDE7D3; 
+ --ey-color-warning-200: #FBD2AC; 
+ --ey-color-warning-300: #F9BB80; 
+ --ey-color-warning-400: #F8A659; 
+ --ey-color-warning-500: #E6740A; 
+ --ey-color-warning-600: #D36701; 
+ --ey-color-warning-700: #A65407; 
+ --ey-color-warning-800: #703905; 
+ --ey-color-warning-900: #361B02; 
+
+ // Generic 
+ --ey-color-generic-0: #FFF; 
+ --ey-color-generic-100: #000; 
+
+ // Link Blue 
+ --ey-color-link-blue-300: #29B0FF; 
+ --ey-color-link-blue-400: #008EE0; 
+ --ey-color-link-blue-500: #005F96; 
+ --ey-color-link-blue-600: #004E7A; 
+ --ey-color-link-blue-700: #003A5C; 
+
+ //loyality 
+ --ey-color-loyalty-platinum: #344754; 
+ --ey-color-loyalty-gold: #996F2A; 
+ --ey-color-loyalty-bronze: #EDE2D0; 
+ --ey-color-loyalty-silver: #636363; 
+ --ey-color-loyalty-diamond: #235741; 
+ --ey-color-loyalty-emerald: #235741; 
+ --ey-color-loyalty-exclusive: #1B2932; 
+
+ //loyalty Border 
+ --ey-color-loyalty-platinum-border: #6A95AE; 
+ --ey-color-loyalty-silver-border: #9CA3AF; 
+ --ey-color-loyalty-gold-border: #DEC39B; 
+ --ey-color-loyalty-bronze-border: #DEC39B; 
+ --ey-color-loyalty-emerald-border: #54796A; 
+
+ //Transaction 
+ --ey-transaction-guest: #D2B88E; 
+
+ //Seat 
+ --ey-color-gold-taken: #F4D690; 
+ --ey-color-gold-active: #E9AE25; 
+
+ //Overlay 
+ --ey-color-overlay: rgba(0, 0, 0, 0.40); 
+ --ey-color-overlay-pagination: rgba(0, 0, 0, 0.60); 
+ --ey-color-overlay-loader: rgba(255, 255, 255, 0.6); 
+
+ //Accent 
+ --ey-color-accent-alpha-subtle: rgba(46, 71, 85, 0.3); 
+
+ // Gradient 
+ --ey-color-gradient-linear-bg: linear-gradient(0deg, #08151D, #08151D), linear-gradient(173.35deg, rgba(46, 71, 85, 0.658) 5.22%, rgba(8, 21, 29, 0.7) 100%), linear-gradient(283.06deg, rgba(13, 34, 46, 0.2) 11.46%, rgba(48, 112, 147, 0.042) 88.24%); 
+ --ey-color-gradient-linear-101: linear-gradient(164.99deg, #1B2932 10.15%, #2E4755 44.7%, #1B2932 73.61%); 
+ --ey-color-gradient-linear-102: linear-gradient(0deg, rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.00) 50.81%, rgba(0, 0, 0, 0.30) 100%); 
+ --ey-color-gradient-linear-103: linear-gradient(136deg, #1B2932 2.73%, #2E4755 96.28%); 
+ --ey-color-gradient-linear-104: linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.5) 72.5%, rgba(0, 0, 0, 0.9) 100%); 
+ --ey-color-transparent: transparent; 
+ --ey-color-loyalty-silver-grad: linear-gradient(180deg, #EDF1F5 0%, #8891A5 100%); 
+ --ey-color-loyalty-default-grad: linear-gradient(180deg, #6A95AE 0%, #2C3E48 100%); 
+ --ey-color-gradient-linear-bg-color: linear-gradient(90deg, rgba(101, 156, 187, 0.00) 0%, #2E4755 100%); 
+
+ --ey-color-loyalty-loggedIn-silver-grad: linear-gradient(180deg, #2E4755 0%, #636363 100%); 
+ --ey-color-loyalty-loggedIn-default-grad: linear-gradient(180deg, #E8EFF2 0%, #6A95AE 100%); 
+
+ --ey-color-theme-default: transparent; 
+ --ey-color-theme-dune: linear-gradient(136.23deg, #1B2932 2.73%, #2E4755 96.28%); 
+ --ey-color-theme-dune-rtl: linear-gradient(-136.23deg, #1B2932 2.73%, #2E4755 96.28%); 
+ --ey-color-theme-stone: linear-gradient(136.23deg, #EDE2D0 2.73%, #FEF9EE 96.28%); 
+
+ --ey-color-loyalty-progress-bronze-grad: linear-gradient(270deg, #EDE2D0 20%, #826332 50%, #EDE2D0 80%); 
+ --ey-color-loyalty-progress-silver-grad: linear-gradient(270deg, #636363 20%, #2E4755 50%, #636363 80%); 
+ --ey-color-loyalty-progress-gold-grad: linear-gradient(270deg, #996F2A 20%, #FDF9EF 50%, #996F2A 80%); 
+ --ey-color-loyalty-progress-platinum-grad: linear-gradient(270deg, #344754 20%, #FDF9EF 50%, #344754 80%); 
+ --ey-color-loyalty-progress-diamond-grad: linear-gradient(270deg, #235741 20%, #FDF9EF 50%, #235741 80%); 
+ --ey-color-loyalty-progress-emerald-grad: linear-gradient(270deg, #235741 20%, #FDF9EF 50%, #235741 80%); 
+ --ey-color-loyalty-progress-exclusive-grad: linear-gradient(270deg, #1B2932 20%, #FDF9EF 50%, #1B2932 80%); 
+
+ --ey-color-ghost-loader-container-overlay-grad: linear-gradient(to right, rgba(255, 255, 255, 0) 33.3%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 66.6%); 
+ --ey-color-ghost-loader-container-overlay-grad-dune: linear-gradient(to right, rgba(255, 255, 255, 0) 33.3%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 66.6%); 
+
+ // Ghost Loader 
+ --ey-color-ghost-loader-container-bg: rgba(107, 114, 128, 0.10); 
+ --ey-color-ghost-loader-container-border: rgba(107, 114, 128, 0.10); 
+ --ey-color-ghost-loader-bg: rgba(107, 114, 128, 0.20); 
+
+ //scrollbar 
+ --ey-color-default-scroll: rgba(46, 71, 85, 0.3); 
+ --ey-color-hover-scroll: rgba(46, 71, 85, 0.6); 
+
+ // Upload photo 
+ --ey-upload-photo-mask-bg: 0 0 2000px 2000px rgba(0, 0, 0, 0.6); 
+
+ // Profile dashboard V2 
+ --ey-dashboard-column-bg: rgba(46, 71, 85, 0.20); 
+
 }

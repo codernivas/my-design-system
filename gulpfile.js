@@ -1,116 +1,51 @@
 
-const {
-  src,
-  dest,
-  watch,
-  series,
-  parallel
-} = require("gulp");
+const { src, dest, watch, series, parallel } = require('gulp');
 
-const sass = require("gulp-sass")(require("sass"));
-const minifyCss = require("gulp-clean-css");
-const rename = require("gulp-rename");
+const sass = require('gulp-sass')(require('sass'));
+const minifyCss = require('gulp-clean-css');
+const rename = require('gulp-rename');
 
-const { rm } = require("node:fs/promises");
-
-// ========================================
-// FILE CONFIGURATION
-// ========================================
-
+// File paths
 const scssFiles = [
   {
-    src: "src/index.scss",
-    dest: "dist/css",
-    name: "index"
+    src: 'src/index.scss',
+    dest: 'dist/css',
+    name: 'index'
   }
 ];
 
-// ========================================
-// REUSABLE BUILD TASK
-// ========================================
-
-const buildTasks = scssFiles.map((file) => {
-
-  const fn = function () {
-
+// Build task
+const buildTasks = scssFiles.map(file => {
+  const task = function () {
     return src(file.src)
-
-      // Compile SCSS
-      .pipe(sass().on("error", sass.logError))
-
-      // Generate normal CSS
-      .pipe(dest(file.dest))
-
-      // Generate minified CSS
+      .pipe(sass().on('error', sass.logError))
       .pipe(minifyCss())
-
       .pipe(rename({
-        suffix: ".min"
+        suffix: '.min'
       }))
-
       .pipe(dest(file.dest));
   };
 
-  fn.displayName = `build:${file.name}`;
+  task.displayName = `build:${file.name}`;
 
-  return fn;
+  return task;
 });
 
-// ========================================
-// REGISTER INDIVIDUAL BUILD TASKS
-// ========================================
-
+// Individual build tasks
 scssFiles.forEach((file, index) => {
-
   exports[file.name] = buildTasks[index];
-
   exports[`build:${file.name}`] = buildTasks[index];
-
 });
 
-// ========================================
-// BUILD ALL
-// ========================================
-
+// Build all
 const buildAll = parallel(...buildTasks);
 
-exports.build = buildAll;
-
-// ========================================
-// WATCH SCSS FILES
-// ========================================
-
+// Watch SCSS files
 function watchTask() {
-
-  return watch(
-    "src/**/*.scss",
-    buildAll
-  );
-
+  return watch('src/**/*.scss', buildAll);
 }
 
-exports.watch = watchTask;
-
-// ========================================
-// CLEAN DIST CSS
-// ========================================
-
-async function cleanTask() {
-
-  await rm("dist/css", {
-    recursive: true,
-    force: true
-  });
-
-}
-
-exports.clean = cleanTask;
-
-// ========================================
-// DEFAULT TASK
-// BUILD FIRST, THEN WATCH
-// ========================================
-
+// Default task
 exports.default = series(
   buildAll,
   watchTask

@@ -1,0 +1,13 @@
+  @mixin shadow ($type: '') { 
+ @if $type=='raised' { 
+ box-shadow: $var-shadow-raised; 
+ } 
+
+ @else if $type=='overlay' { 
+ box-shadow: $var-shadow-overlay; 
+ } 
+
+ @else { 
+ box-shadow: $var-shadow; 
+ } 
+} 

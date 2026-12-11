@@ -1,0 +1,17 @@
+ .ey-position { 
+ &--relative { 
+ position: relative; 
+ } 
+
+ &--absolute { 
+ position: absolute; 
+ } 
+
+ &--fixed { 
+ position: fixed; 
+ } 
+
+ &--static { 
+ position: static !important; 
+ } 
+} 

@@ -38,20 +38,20 @@ Use the provided CSS classes:
 function App() {
   return (
     <div data-theme="light">
-      <h1 className="ds-heading">My Application</h1>
+      <h1 className="ey-heading">My Application</h1>
 
-      <button className="ds-btn ds-btn--primary">
+      <button className="ey-btn ey-btn--primary">
         Submit
       </button>
 
-      <div className="ds-card">
-        <div className="ds-card__header">
-          <h2 className="ds-card__title">
+      <div className="ey-card">
+        <div className="ey-card__header">
+          <h2 className="ey-card__title">
             Sample Card
           </h2>
         </div>
 
-        <div className="ds-card__body">
+        <div className="ey-card__body">
           Welcome to the design system.
         </div>
       </div>

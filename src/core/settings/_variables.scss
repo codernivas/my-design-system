@@ -1,45 +1,311 @@
-//Breakpoints
+/* Grid */ 
+$ey-grid-columns-default: 12 !default; 
+$ey-grid-gutter: 8px !default; 
+$content-well-max-width: none !default; 
 
-$var-xs-small: 360px;
-$var-xs-max: 576px;
-$var-sm-max: 992px;
-$var-md-max: 1200px;
-$var-lg-max: 1400px;
+// Breakpoints 
+$var-xs-small: 360px; // Set xs breakpoint's max width 
+$var-xs-max: 576px; // Set xs breakpoint's max width 
+$var-sm-max: 992px; // Set sm breakpoint's max width 
+$var-md-max: 1200px; // Set md breakpoint's max width 
+$var-lg-max: 1400px; // Set lg breakpoint's max width 
+$var-md-small-max-height: 700px; // Set desktop with smaller screen size 
 
-//Spacing
+$var-container-lg-margin: 64px; 
+$var-container-md-margin: 32px; 
+$var-container-sm-margin: 24px; 
+$var-container-xs-margin: 16px; 
 
-$var-space-00: 0;
-$var-space-20: 2px;
-$var-space-40: 4px;
-$var-space-60: 6px;
-$var-space-80: 8px;
-$var-space-100: 10px;
-$var-space-120: 12px;
-$var-space-160: 16px;
-$var-space-180: 18px;
-$var-space-200: 20px;
-$var-space-240: 24px;
-$var-space-320: 32px;
-$var-space-360: 36px;
-$var-space-400: 40px;
-$var-space-480: 48px;
-$var-space-640: 64px;
-$var-space-800: 80px;
-$var-space-880: 88px;
-$var-space-960: 96px;
-$var-space-1000: 100px;
+$var-container-lg-width: 1280px; 
+$var-container-md-width: 850px; 
+$var-container-top: 76px; 
+$var-input-field-height: 40px; 
 
-//border
-$var-border-width-0: 0;
-$var-border-width-10: 1px;
-$var-border-width-20: 2px;
-$var-border-width-30: 3px;
+$var-subHeaderWidth: 688px; 
+$var-banner-height: 430px; 
+$var-recent-search-single-card-desktop-max-width: 338px; 
 
-$var-border-radius-0: 0;
-$var-border-radius-40: 4px;
-$var-border-radius-50: 5px;
-$var-border-radius-80: 8px;
-$var-border-radius-120: 12px;
-$var-border-radius-160: 16px;
-$var-border-radius-240: 24px;
-$var-border-radius-full: 50%;
+$var-recent-search-card-mobile-min-width: 368px; 
+$var-ey-popover-dd-min-width: 360px; 
+$var-ey-typeahead-ond-min-height: 260px; 
+$var-ey-multicity-typeahead-min-height: 453px; 
+$var-ey-multicity-guest-cabin-min-width: 895px; 
+$var-ey-panel-fullpage-content-max-width: 540px; 
+$var-ey-standalone-login-content-padding: 64px; 
+
+// Custom Scroll 
+$var-ey-scrollbar-width: 6px; 
+$var-ey-scrollbar-thumb-border-radius: 20px; 
+
+// Animation Variables 
+$var-animation-fade-time: 1s; 
+$var-modal-blur: 6px; 
+
+// Spacing 
+$var-space-00: 0; 
+$var-space-20: 2px; 
+$var-space-40: 4px; 
+$var-space-60: 6px; 
+$var-space-80: 8px; 
+$var-space-100: 10px; 
+$var-space-120: 12px; 
+$var-space-160: 16px; 
+$var-space-180: 18px; 
+$var-space-200: 20px; 
+$var-space-240: 24px; 
+$var-space-320: 32px; 
+$var-space-360: 36px; 
+$var-space-400: 40px; 
+$var-space-480: 48px; 
+$var-space-640: 64px; 
+$var-space-800: 80px; 
+$var-space-880: 88px; 
+$var-space-960: 96px; 
+$var-space-1000: 100px; 
+
+$var-width-percentage-25: 25%; 
+$var-width-percentage-50: 50%; 
+$var-width-percentage-75: 75%; 
+$var-width-percentage-100: 100%; 
+
+/* Navigation */ 
+$var-navigation-bar-width: 178px; 
+$var-navigation-bar-offset: 60px; 
+$var-navigation-bar-collapsed-width: 64px; 
+$var-navigation-bar-height: 0; 
+$var-navigation-bar-secondary-width: 230px; 
+$var-navigation-bar-min-gutter-width: 24px; 
+
+/* Sub header*/ 
+$ey-sub-header-padding-top: 75px; 
+$ey-sub-header-padding-top-mobile: 16px; 
+$ey-sub-header-padding-bottom: 32px; 
+$ey-sub-header-padding-bottom-mobile: 24px; 
+$ey-sub-header-padding-bottom-overlap: 64px; 
+$ey-sub-header-padding-bottom-overlap-mobile: 58px; 
+
+/* border */ 
+$var-border-width-0: 0; 
+$var-border-width-10: 1px; 
+$var-border-width-20: 2px; 
+$var-border-width-30: 3px; 
+$var-border-radius-00: 0; 
+$var-border-radius-40: 4px; 
+$var-border-radius-50: 5px; 
+$var-border-radius-80: 8px; 
+$var-border-radius-120: 12px; 
+$var-border-radius-130: 13px; 
+$var-border-radius-160: 16px; 
+$var-border-radius-200: 20px; 
+$var-border-radius-240: 24px; 
+$var-border-radius-full: 50%; 
+
+$var-shadow: 0 0 8px rgba(0, 0, 0, 0.12); 
+$var-shadow-raised: 0 6px 24px 0 rgba(0, 0, 0, 0.08); 
+$var-shadow-overlay: 0 0 1px rgba(0, 0, 0, 0.31); 
+$var-shadow-overlay-1: 0 16px 20px 0 rgba(0, 0, 0, 0.32); 
+$var-shadow-overlay-2: 0 6px 24px 0 #00000014; 
+$var-shadow-overlay-3: 0 0 11px 0 rgba(0, 0, 0, 0.11); 
+$var-shadow-overlay-items: 0px 16.364px 13.636px 0px rgba(0, 0, 0, 0.08); 
+$var-shadow-overlay-sticky: 0 10px 8px -10px rgba(0, 0, 0, 0.08); 
+$var-shadow-accent: 0 2px 5px 0 rgba(46, 71, 85, 0.04), 0 8px 20px 0 rgba(40, 56, 73, 0.06); 
+$var-shadow-accent-hover: 0 19px 20.1px 0 rgba(189, 173, 136, 0.12), 0 8px 20px 0 rgba(40, 56, 73, 0.06); 
+
+/* Button */ 
+$var-btn-height-normal: 40px; 
+$var-btn-height-large: 48px; 
+
+/* Seat Size */ 
+$seat-large-size: 32px; 
+$seat-large-height: 48px; 
+$seat-large-size-phone: 24px; 
+$seat-large-height-phone: 32px; 
+$seat-narrow-body-large-size: 40px; 
+
+$seat-firstClasswidth: 40px; 
+$seat-firstClassheight: 40px; 
+
+/* Heading */ 
+$var-heading-h1-size: 60px; 
+$var-heading-h1-line-height: 80px; 
+$var-heading-h2-size: 48px; 
+$var-heading-h2-line-height: 64px; 
+$var-heading-h3-size: 40px; 
+$var-heading-h3-line-height: 48px; 
+$var-heading-h4-size: 32px; 
+$var-heading-h4-line-height: 40px; 
+$var-heading-h5-size: 24px; 
+$var-heading-h5-line-height: 32px; 
+$var-heading-h6-size: 20px; 
+$var-heading-h6-line-height: 24px; 
+
+$var-heading-h1-size-mobile: 32px; 
+$var-heading-h1-line-height-mobile: 48px; 
+$var-heading-h2-size-mobile: 28px; 
+$var-heading-h2-line-height-mobile: 40px; 
+$var-heading-h3-size-mobile: 24px; 
+$var-heading-h3-line-height-mobile: 32px; 
+$var-heading-h4-size-mobile: 22px; 
+$var-heading-h4-line-height-mobile: 32px; 
+$var-heading-h5-size-mobile: 20px; 
+$var-heading-h5-line-height-mobile: 24px; 
+$var-heading-h6-size-mobile: 18px; 
+$var-heading-h6-line-height-mobile: 24px; 
+
+/* Body */ 
+$var-body-large-size: 18px; 
+$var-body-large-line-height: 24px; 
+$ey-font-body-medium-size: 16px; 
+$ey-font-body-medium-line-height: 24px; 
+$var-body-small-size: 14px; 
+$var-body-small-line-height: 20px; 
+$var-body-xs-small-size: 12px; 
+$var-body-xs-small-line-height: 16px; 
+$var-body-xxs-small-size: 11px; 
+$var-body-xxs-small-line-height: 16px; 
+
+//Modal 
+$var-modal-width-default: 960px; 
+
+$var-modal-width-large: 1076px; 
+$var-modal-width-medium: 650px; 
+$var-modal-width-small: 450px; 
+
+$var-modal-ond-min-height: 200px; 
+$var-modal-two-column-max-height: 640px; 
+
+/* Tool tip */ 
+$var-tooltip-small: 80px; 
+$var-tooltip-medium: 150px; 
+$var-tooltip-large: 260px; 
+$var-tooltip-fit: max-content; 
+/* Input fields */ 
+$var-form-spacing: 16px; 
+$var-label-size: 14px; 
+$var-label-line-height: 19px; 
+
+//Checkbox & Radio 
+$var-checkbox-radio-border-width: 1.5px; 
+
+$sm-start: calc($var-xs-max + 1px); 
+$md-start: calc($var-sm-max + 1px); 
+$lg-start: calc($var-md-max + 1px); 
+$xl-start: calc($var-lg-max + 1px); 
+
+// Create breakpoint range statements to be used in media queries 
+$breakpoint-xs-small-only: "only screen and (max-width: #{$var-xs-small})"; // 0 -> xs-max range 
+$breakpoint-xs-only: "only screen and (max-width: #{$var-xs-max})"; // 0 -> xs-max range 
+$breakpoint-sm-up: "only screen and (min-width: #{$sm-start})"; // sm-start -> up range 
+$breakpoint-sm-down: "only screen and (max-width: #{$var-sm-max})"; 
+$breakpoint-sm-only: "only screen and (min-width: #{$sm-start}) and (max-width: #{$var-sm-max})"; // sm-start -> sm-max range 
+$breakpoint-md-up: "only screen and (min-width: #{$md-start})"; // md-start -> up range 
+$breakpoint-md-down: "only screen and (max-width: #{$var-md-max})"; 
+$breakpoint-md-only: "only screen and (min-width: #{$md-start}) and (max-width: #{$var-md-max})"; // md-start -> md-max range 
+$breakpoint-lg-up: "only screen and (min-width: #{$lg-start})"; // lg-start -> up range 
+$breakpoint-lg-only: "only screen and (min-width: #{$lg-start}) and (max-width: #{$var-lg-max})"; // lg-start -> lg-max range 
+$breakpoint-xl-up: "only screen and (min-width: #{$xl-start})"; // xl-start -> up range 
+$breakpoint-md-up-small: "only screen and (min-width: #{$md-start}) and (max-height: #{$var-md-small-max-height})"; // xl-start -> up range 
+
+// Logged in dropdown 
+$var-logged-in-dd-min-width: 300px; 
+$var-logged-in-dd-max-width: 375px; 
+
+// Login 
+$var-login-banner-height: 554px; 
+$var-login-banner-height-mobile: 257px; 
+$var-login-content-max-height: 560px; 
+
+// Trip cards 
+$var-tripcard-radius: 8px; 
+
+// Network Map 
+$var-network-map-height: 602px; 
+$var-network-map-height-xs: 501px; 
+
+// List dropdown 
+$var-list-dropdown-max-height: 248px; 
+
+$breakpoint-all-prefixes: ( 
+ "xs-small-only", 
+ "xs", 
+ "xs-only", 
+ "sm-down", 
+ "sm", 
+ "sm-only", 
+ "md", 
+ "md-only", 
+ "md-down", 
+ "lg", 
+ "lg-only", 
+ "xl" 
+); 
+
+$breakpoint-up-prefixes: ( 
+ "xs", 
+ "sm", 
+ "md", 
+ "lg", 
+ "xl" 
+); 
+$ey-spacing-values: ( 
+ 0, 
+ 2, 
+ 4, 
+ 6, 
+ 8, 
+ 12, 
+ 16, 
+ 18, 
+ 24, 
+ 32, 
+ 40, 
+ 48, 
+ 64 
+); 
+
+$var-width-values: ( 
+ 12, 
+ 16, 
+ 24, 
+ 25, 
+ 32, 
+ 40, 
+ 48, 
+ 50, 
+ 64, 
+ 75, 
+ 100, 
+ 120 
+); 
+
+$var-width-percentage-values: ( 
+ 25, 
+ 30, 
+ 50, 
+ 75, 
+ 100 
+); 
+
+// Font 
+// $var-font-family: "EtihadAltis"; 
+// $var-font-version: "V3"; 
+// $var-font-path-en: $prefix + "fonts/english/"; 
+// $var-font-path-ar: $prefix + "fonts/arabic/"; 
+
+$var-font-light: "Light"; 
+$var-font-book: "Book"; 
+$var-font-text: "Text"; 
+$var-font-medium: "Medium"; 
+$var-font-bold: "Bold"; 
+$var-font-uae-dirham: "UAE-Dirham"; 
+$var-font-fallback: "arial,sans-serif"; 
+
+$aspect-ratios: ( 
+ "1-1": (1, 1), 
+ "4-3": (4, 3), 
+ "16-9": (16, 9), 
+ "5-2": (5, 2), 
+ "3-4": (3, 4), 
+ "2-3": (2, 3), 
+ "9-16": (9, 16) 
+); 

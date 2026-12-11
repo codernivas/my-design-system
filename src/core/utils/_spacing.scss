@@ -1,0 +1,183 @@
+ .ey-margin { 
+ @each $i in $ey-spacing-values { 
+ &--#{$i} { 
+ margin: #{$i}+'px !important'; 
+ } 
+
+ &__top--#{$i} { 
+ @include margin(#{$i}+'px', null, null, null); 
+ } 
+
+ &__right--#{$i} { 
+ html[dir=ltr] & { 
+ @include margin(null, #{$i}+'px', null, null); 
+ } 
+
+ html[dir=rtl] & { 
+ @include margin(null, null, null, #{$i}+'px'); 
+ } 
+ } 
+
+ &__bottom--#{$i} { 
+ @include margin(null, null, #{$i}+'px', null); 
+ } 
+
+ &__left--#{$i} { 
+ html[dir=ltr] & { 
+ @include margin(null, null, null, #{$i}+'px'); 
+ } 
+
+ html[dir=rtl] & { 
+ @include margin(null, #{$i}+'px', null, null); 
+ } 
+ } 
+
+ &__left--auto { 
+ html[dir=ltr] & { 
+ @include margin(null, null, null, auto); 
+ } 
+
+ html[dir=rtl] & { 
+ @include margin(null, auto, null, null); 
+ } 
+ } 
+
+ &__right--auto { 
+ html[dir=ltr] & { 
+ @include margin(null, auto, null, null); 
+ } 
+
+ html[dir=rtl] & { 
+ @include margin(null, null, null, auto); 
+ } 
+ } 
+ } 
+
+ &--auto { 
+ margin: 0 auto !important; 
+ } 
+
+ &--none { 
+ margin: 0 !important; 
+ } 
+} 
+
+.ey-margin-xs-only { 
+ @include breakpoint(xs) { 
+ @each $i in $ey-spacing-values { 
+ &--#{$i} { 
+ margin: #{$i}+'px !important'; 
+ } 
+
+ &__top--#{$i} { 
+ @include margin(#{$i}+'px', null, null, null); 
+ } 
+
+ &__right--#{$i} { 
+ html[dir=ltr] & { 
+ @include margin(null, #{$i}+'px', null, null); 
+ } 
+
+ html[dir=rtl] & { 
+ @include margin(null, null, null, #{$i}+'px'); 
+ } 
+ } 
+
+ &__bottom--#{$i} { 
+ @include margin(null, null, #{$i}+'px', null); 
+ } 
+
+ &__left--#{$i} { 
+ html[dir=ltr] & { 
+ @include margin(null, null, null, #{$i}+'px'); 
+ } 
+
+ html[dir=rtl] & { 
+ @include margin(null, #{$i}+'px', null, null); 
+ } 
+ } 
+ } 
+ } 
+} 
+
+.ey-padding { 
+ @each $i in $ey-spacing-values { 
+ &--#{$i} { 
+ padding: #{$i}+'px !important'; 
+ } 
+
+ &__top--#{$i} { 
+ @include padding(#{$i}+'px', null, null, null); 
+ } 
+
+ &__right--#{$i} { 
+ html[dir=ltr] & { 
+ @include padding(null, #{$i}+'px', null, null); 
+ } 
+
+ html[dir=rtl] & { 
+ @include padding(null, null, null, #{$i}+'px'); 
+ } 
+ } 
+
+ &__bottom--#{$i} { 
+ @include padding(null, null, #{$i}+'px', null); 
+ } 
+
+ &__left--#{$i} { 
+ html[dir=ltr] & { 
+ @include padding(null, null, null, #{$i}+'px'); 
+ } 
+
+ html[dir=rtl] & { 
+ @include padding(null, #{$i}+'px', null, null); 
+ } 
+ } 
+
+ &--none { 
+ padding: 0 !important; 
+ } 
+ } 
+} 
+
+.ey-padding-xs-only { 
+ @include breakpoint(xs) { 
+ @each $i in $ey-spacing-values { 
+ &--#{$i} { 
+ padding: #{$i}+'px !important'; 
+ } 
+
+ &__top-#{$i} { 
+ @include padding(#{$i}+'px', null, null, null); 
+ } 
+
+ &__right-#{$i} { 
+ html[dir=ltr] & { 
+ @include padding(null, #{$i}+'px', null, null); 
+ } 
+
+ html[dir=rtl] & { 
+ @include padding(null, null, null, #{$i}+'px'); 
+ } 
+ } 
+
+ &__bottom-#{$i} { 
+ @include padding(null, null, #{$i}+'px', null); 
+ } 
+
+ &__left-#{$i} { 
+ html[dir=ltr] & { 
+ @include padding(null, null, null, #{$i}+'px'); 
+ } 
+
+ html[dir=rtl] & { 
+ @include padding(null, #{$i}+'px', null, null); 
+ } 
+ } 
+
+ &--none { 
+ padding: 0 !important; 
+ } 
+ } 
+ } 
+}

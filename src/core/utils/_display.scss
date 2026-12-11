@@ -1,0 +1,39 @@
+  .ey-display { 
+ &--flex { 
+ display: flex; 
+ } 
+
+ &--inline-flex { 
+ display: inline-flex; 
+ } 
+
+ &--inline-block { 
+ display: inline-block; 
+ } 
+
+ &--none { 
+ display: none; 
+ } 
+
+ &--block { 
+ display: block; 
+ } 
+
+ &--inline { 
+ display: inline; 
+ } 
+
+ &--hidden { 
+ visibility: hidden; 
+ } 
+
+ &--contents { 
+ display: contents; 
+ } 
+} 
+
+.ey-overflow { 
+ &--hidden { 
+ overflow: hidden; 
+ } 
+} 

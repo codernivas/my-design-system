@@ -1,0 +1,12 @@
+
+@mixin animation-fade-in() { 
+ animation: fadeIn ease $var-animation-fade-time; 
+ animation-iteration-count: 1; 
+ animation-fill-mode: forwards; 
+} 
+
+@mixin animation-fade-out() { 
+ animation: fadeOut ease $var-animation-fade-time; 
+ animation-iteration-count: 1; 
+ animation-fill-mode: forwards; 
+} 

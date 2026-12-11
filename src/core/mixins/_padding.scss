@@ -1,0 +1,18 @@
+
+@mixin padding($top: null, $right: null, $bottom: null, $left: null) { 
+ @if($top) { 
+ padding-top: $top !important; 
+ } 
+
+ @if($right) { 
+ padding-right: $right !important; 
+ } 
+
+ @if($bottom) { 
+ padding-bottom: $bottom !important; 
+ } 
+
+ @if($left) { 
+ padding-left: $left !important; 
+ } 
+} 

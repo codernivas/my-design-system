@@ -1,0 +1,41 @@
+ 
+
+@mixin ey-custom-scroll($scrollbar-margin: null) { 
+ &::-webkit-scrollbar { 
+ width: $var-ey-scrollbar-width; 
+ } 
+
+ &::-webkit-scrollbar-thumb { 
+ background-color: var(--ey-color-default-scroll); 
+ border-radius: $var-ey-scrollbar-thumb-border-radius; 
+
+ @if $scrollbar-margin !=null { 
+ margin: $scrollbar-margin; 
+ } 
+
+ &:hover { 
+ background-color: var(--ey-color-hover-scroll); 
+ } 
+ } 
+
+ &::-webkit-scrollbar-track { 
+ background: transparent; 
+
+ @if $scrollbar-margin !=null { 
+ margin: $scrollbar-margin; 
+ } 
+ } 
+} 
+
+@mixin ey-custom-scroll-nav { 
+ @include breakpoint(sm) { 
+ &::-webkit-scrollbar { 
+ width: $var-ey-scrollbar-width; 
+ } 
+
+ &::-webkit-scrollbar-thumb { 
+ background-color: var(--ey-scrollbar-thumb-color); 
+ border-radius: $var-ey-scrollbar-thumb-border-radius; 
+ } 
+ } 
+} 

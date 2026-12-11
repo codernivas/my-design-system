@@ -1,0 +1,17 @@
+ @mixin border-radius($top-left: null, $top-right: null, $bottom-right: null, $bottom-left: null) { 
+ @if($top-left) { 
+ border-top-left-radius: $top-left !important; 
+ } 
+
+ @if($top-right) { 
+ border-top-right-radius: $top-right !important; 
+ } 
+
+ @if($bottom-right) { 
+ border-bottom-right-radius: $bottom-right !important; 
+ } 
+
+ @if($bottom-left) { 
+ border-bottom-left-radius: $bottom-left !important; 
+ } 
+}

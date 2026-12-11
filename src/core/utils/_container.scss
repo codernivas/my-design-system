@@ -1,0 +1,24 @@
+ @mixin ey-container { 
+ max-width: $var-container-width; 
+ width: 100%; 
+ padding: 16px 0; 
+ margin: 0 auto; 
+ position: relative; 
+ box-sizing: border-box; 
+} 
+
+@mixin ey-container-padding { 
+ padding: 0 16px; 
+
+ @media only screen and (min-width: 966px) and (max-width: 1245px) { 
+ padding: 0 $var-navigation-bar-min-gutter-width; 
+ } 
+} 
+
+@mixin ey-container-top { 
+ margin-top: $var-container-top; 
+
+ @include breakpoint(sm-down) { 
+ margin-top: 16px; 
+ } 
+} 

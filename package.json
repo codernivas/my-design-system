@@ -1,6 +1,6 @@
 {
   "name": "nivas-design-system",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Reusable HTML and SCSS Design System with Light, Dark and Dune themes",
   "main": "index.js",
   "license": "ISC",

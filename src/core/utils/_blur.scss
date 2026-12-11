@@ -1,0 +1,12 @@
+ 
+.ey-blur { 
+ @include ey-blur(6px); 
+
+ @for $i from 0 through 8 { 
+ $amount: $i * 1px; 
+
+ &-#{$i} { 
+ @include ey-blur($amount); 
+ } 
+ } 
+} 

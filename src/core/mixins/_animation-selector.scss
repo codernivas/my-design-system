@@ -1,0 +1,95 @@
+@keyframes fadeIn { 
+ 0% { 
+ opacity: 0; 
+ } 
+
+ 100% { 
+ opacity: 1; 
+ } 
+} 
+
+@keyframes fadeOut { 
+ 0% { 
+ opacity: 1; 
+ } 
+
+ 100% { 
+ opacity: 0; 
+ } 
+} 
+
+@keyframes pop-in { 
+ 0% { 
+ opacity: 0; 
+ transform: translateX(-380px) scale(.8); 
+ } 
+
+ 100% { 
+ opacity: 1; 
+ transform: none; 
+ } 
+} 
+
+@keyframes pop-up { 
+ 0% { 
+ opacity: 0; 
+ bottom: -84px; 
+ } 
+
+ 100% { 
+ opacity: 1; 
+ bottom: 0; 
+ } 
+} 
+
+.ripple::before { 
+ animation: ripple 0.8s; 
+} 
+
+@keyframes ripple { 
+ 0% { 
+ transform: translate(-50%, -50%) scale(0); 
+ opacity: 0.5; 
+ } 
+
+ 100% { 
+ transform: translate(-50%, -50%) scale(1); 
+ opacity: 0; 
+ } 
+} 
+
+@keyframes inputBorder { 
+ 0% { 
+ width: 0%; 
+ } 
+
+ 100% { 
+ width: 100%; 
+ } 
+} 
+
+@keyframes moveFromTop { 
+ from { 
+ transform: translateY(-100%) 
+ } 
+} 
+
+@keyframes slideDown { 
+ 0% { 
+ transform: translateY(-100%); 
+ } 
+
+ 100% { 
+ transform: translateY(0%); 
+ } 
+} 
+
+@keyframes slideUp { 
+ 0% { 
+ transform: translateY(0%); 
+ } 
+
+ 100% { 
+ transform: translateY(-100%); 
+ } 
+} 

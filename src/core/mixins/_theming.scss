@@ -1,0 +1,50 @@
+ @mixin theming($property, $theme-default-value: null, $theme-dune-value: null, $theme-stone-value: null) { 
+ @if($theme-default-value) { 
+ #{$property}: $theme-default-value; 
+
+ .ey-page-theme-default & { 
+ #{$property}: $theme-default-value; 
+ } 
+ .ey-theme-default & { 
+ #{$property}: $theme-default-value !important; 
+ } 
+ @at-root .ey-theme-default#{&} { 
+ #{$property}: $theme-default-value !important; 
+ } 
+ } 
+
+ @if($theme-dune-value) { 
+ .ey-page-theme-dune & { 
+ #{$property}: $theme-dune-value; 
+ } 
+ .ey-theme-dune & { 
+ #{$property}: $theme-dune-value !important; 
+ } 
+ @at-root .ey-theme-dune#{&} { 
+ #{$property}: $theme-dune-value !important; 
+ } 
+
+ .ey-page-theme-dune .ey-theme-default:not(.contentcard) &, 
+ .ey-page-theme-dune .ey-theme-stone:not(.contentcard) & { 
+ #{$property}: $theme-dune-value !important; 
+ } 
+ @at-root { 
+ .ey-page-theme-dune .ey-theme-default:not(.contentcard)#{&}, 
+ .ey-page-theme-dune .ey-theme-stone:not(.contentcard)#{&} { 
+ #{$property}: $theme-dune-value !important; 
+ } 
+ } 
+ } 
+
+ @if($theme-stone-value) { 
+ .ey-page-theme-stone & { 
+ #{$property}: $theme-stone-value; 
+ } 
+ .ey-theme-stone & { 
+ #{$property}: $theme-stone-value !important; 
+ } 
+ @at-root .ey-theme-stone#{&} { 
+ #{$property}: $theme-stone-value !important; 
+ } 
+ } 
+} 
