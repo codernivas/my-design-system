@@ -6,3 +6,5 @@ npm publish --access public
 
 
 npm view nivas-design-system
+
+npm unpublish nivas-design-system@1.0.3 --force

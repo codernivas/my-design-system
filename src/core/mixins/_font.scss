@@ -1,58 +1,58 @@
-//  @mixin font-face($font-name) { 
-//  @font-face { 
-//  font-family: $font-name; 
-//  font-display: swap; 
-//  letter-spacing: 0; 
-//  src: url($var-font-path-en + $var-font-family + '-' + $font-name + '_' + $var-font-version + '.eot'); 
-//  src: url($var-font-path-en + $var-font-family + '-' + $font-name + '_' + $var-font-version + '.eot?#iefix') format('embedded-opentype'), 
-//  url($var-font-path-en + $var-font-family + '-' + $font-name + '_' + $var-font-version + '.woff2') format('woff2'), 
-//  url($var-font-path-en + $var-font-family + '-' + $font-name + '_' + $var-font-version + '.woff') format('woff'), 
-//  url($var-font-path-en + $var-font-family + '-' + $font-name + '_' + $var-font-version + '.ttf') format('truetype'); 
-//  } 
+ @mixin font-face($font-name) { 
+ @font-face { 
+ font-family: $font-name; 
+ font-display: swap; 
+ letter-spacing: 0; 
+ src: url($var-font-path-en + $var-font-family + '-' + $font-name + '.eot'); 
+ src: url($var-font-path-en + $var-font-family + '-' + $font-name + '.eot?#iefix') format('embedded-opentype'), 
+ url($var-font-path-en + $var-font-family + '-' + $font-name + '.woff2') format('woff2'), 
+ url($var-font-path-en + $var-font-family + '-' + $font-name + '.woff') format('woff'), 
+ url($var-font-path-en + $var-font-family + '-' + $font-name + '.ttf') format('truetype'); 
+ } 
 
-//  @font-face { 
-//  font-family: $font-name + '-ar'; 
-//  font-display: swap; 
-//  letter-spacing: 0; 
-//  src: url($var-font-path-ar + $var-font-family + '-' + $font-name + '-ar' + '_' + $var-font-version + '.eot'); 
-//  src: url($var-font-path-ar + $var-font-family + '-' + $font-name + '-ar' + '_' + $var-font-version + '.eot?#iefix') format('embedded-opentype'), 
-//  url($var-font-path-ar + $var-font-family + '-' + $font-name + '-ar' + '_' + $var-font-version + '.woff2') format('woff2'), 
-//  url($var-font-path-ar + $var-font-family + '-' + $font-name + '-ar' + '_' + $var-font-version + '.woff') format('woff'), 
-//  url($var-font-path-ar + $var-font-family + '-' + $font-name + '-ar' + '_' + $var-font-version + '.ttf') format('truetype'); 
-//  } 
-// } 
+ @font-face { 
+ font-family: $font-name + '-ar'; 
+ font-display: swap; 
+ letter-spacing: 0; 
+ src: url($var-font-path-ar + $var-font-family + '-' + $font-name + '-ar' + '.eot'); 
+ src: url($var-font-path-ar + $var-font-family + '-' + $font-name + '-ar' + '.eot?#iefix') format('embedded-opentype'), 
+ url($var-font-path-ar + $var-font-family + '-' + $font-name + '-ar' + '.woff2') format('woff2'), 
+ url($var-font-path-ar + $var-font-family + '-' + $font-name + '-ar' + '.woff') format('woff'), 
+ url($var-font-path-ar + $var-font-family + '-' + $font-name + '-ar' + '.ttf') format('truetype'); 
+ } 
+} 
 
-// @mixin font-family ($font-name, $font-style: 'normal') { 
-//  $font-name: $font-name; 
-//  $font-name-ar: $font-name + '-ar'; 
+@mixin font-family ($font-name, $font-style: 'normal') { 
+ $font-name: $font-name; 
+ $font-name-ar: $font-name + '-ar'; 
 
-//  @if $font-name =='Light' { 
-//  font-weight: 250; 
-//  } 
+ @if $font-name =='Light' { 
+ font-weight: 250; 
+ } 
 
-//  @else if $font-name =='Book' { 
-//  font-weight: 350; 
-//  } 
+ @else if $font-name =='Book' { 
+ font-weight: 350; 
+ } 
 
-//  @else if $font-name =='Text' { 
-//  font-weight: 400; 
-//  } 
+ @else if $font-name =='Text' { 
+ font-weight: 400; 
+ } 
 
-//  @else if $font-name =='Medium' { 
-//  font-weight: 500; 
-//  } 
+ @else if $font-name =='Medium' { 
+ font-weight: 500; 
+ } 
 
-//  @else if $font-name =='Bold' { 
-//  font-weight: 700; 
-//  } 
+ @else if $font-name =='Bold' { 
+ font-weight: 700; 
+ } 
 
-//  @else { 
-//  font-weight: normal; 
-//  } 
+ @else { 
+ font-weight: normal; 
+ } 
 
-//  @include ey-direction(font-family, #{$font-name, $var-font-fallback}, #{$font-name-ar, $var-font-fallback}); 
-//  font-style: $font-style; 
-// } 
+ @include ey-direction(font-family, #{$font-name, $var-font-fallback}, #{$font-name-ar, $var-font-fallback}); 
+ font-style: $font-style; 
+} 
 
 @mixin font-size ($font-size, $line-height: 'normal') { 
  font-size: $font-size; 

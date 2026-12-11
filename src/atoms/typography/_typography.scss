@@ -1,0 +1,263 @@
+@include font-face($var-font-light);
+@include font-face($var-font-book);
+@include font-face($var-font-text);
+@include font-face($var-font-medium);
+@include font-face($var-font-bold);
+
+.ey-font {
+  &__light {
+    @include font-family($var-font-light);
+    &--large {
+      @extend .ey-font__light;
+      @include font-size($var-body-large-size, $var-body-large-line-height);
+    }
+    &--medium {
+      @extend .ey-font__light;
+      @include font-size(
+        $ey-font-body-medium-size,
+        $ey-font-body-medium-line-height
+      );
+    }
+    &--small {
+      @extend .ey-font__light;
+      @include font-size($var-body-small-size, $var-body-small-line-height);
+    }
+    &--xsmall {
+      @extend .ey-font__light;
+      @include font-size(
+        $var-body-xs-small-size,
+        $var-body-xs-small-line-height
+      );
+    }
+    &--xxsmall {
+      @extend .ey-font__light;
+      @include font-size(
+        $var-body-xxs-small-size,
+        $var-body-xxs-small-line-height
+      );
+    }
+  }
+  &__book {
+    @include font-family($var-font-book);
+    &--large {
+      @extend .ey-font__book;
+      @include font-size($var-body-large-size, $var-body-large-line-height);
+    }
+    &--medium {
+      @extend .ey-font__book;
+      @include font-size(
+        $ey-font-body-medium-size,
+        $ey-font-body-medium-line-height
+      );
+    }
+    &--small {
+      @extend .ey-font__book;
+      @include font-size($var-body-small-size, $var-body-small-line-height);
+    }
+    &--xsmall {
+      @extend .ey-font__book;
+      @include font-size(
+        $var-body-xs-small-size,
+        $var-body-xs-small-line-height
+      );
+    }
+    &--xxsmall {
+      @extend .ey-font__book;
+      @include font-size(
+        $var-body-xxs-small-size,
+        $var-body-xxs-small-line-height
+      );
+    }
+  }
+  &__text {
+    @include font-family($var-font-text);
+    &--large {
+      @extend .ey-font__text;
+      @include font-size($var-body-large-size, $var-body-large-line-height);
+    }
+    &--medium {
+      @extend .ey-font__text;
+      @include font-size(
+        $ey-font-body-medium-size,
+        $ey-font-body-medium-line-height
+      );
+    }
+    &--small {
+      @extend .ey-font__text;
+      @include font-size($var-body-small-size, $var-body-small-line-height);
+    }
+    &--xsmall {
+      @extend .ey-font__text;
+      @include font-size(
+        $var-body-xs-small-size,
+        $var-body-xs-small-line-height
+      );
+    }
+    &--xxsmall {
+      @extend .ey-font__text;
+      @include font-size(
+        $var-body-xxs-small-size,
+        $var-body-xxs-small-line-height
+      );
+    }
+  }
+  &__medium {
+    @include font-family($var-font-medium);
+    &--large {
+      @extend .ey-font__medium;
+      @include font-size($var-body-large-size, $var-body-large-line-height);
+    }
+    &--medium {
+      @extend .ey-font__medium;
+      @include font-size(
+        $ey-font-body-medium-size,
+        $ey-font-body-medium-line-height
+      );
+    }
+    &--small {
+      @extend .ey-font__medium;
+      @include font-size($var-body-small-size, $var-body-small-line-height);
+    }
+    &--xsmall {
+      @extend .ey-font__medium;
+      @include font-size(
+        $var-body-xs-small-size,
+        $var-body-xs-small-line-height
+      );
+    }
+    &--xxsmall {
+      @extend .ey-font__medium;
+      @include font-size(
+        $var-body-xxs-small-size,
+        $var-body-xxs-small-line-height
+      );
+    }
+  }
+  &__bold {
+    @include font-family($var-font-bold);
+    &--large {
+      @extend .ey-font__bold;
+      @include font-size($var-body-large-size, $var-body-large-line-height);
+    }
+    &--medium {
+      @extend .ey-font__bold;
+      @include font-size(
+        $ey-font-body-medium-size,
+        $ey-font-body-medium-line-height
+      );
+    }
+    &--small {
+      @extend .ey-font__bold;
+      @include font-size($var-body-small-size, $var-body-small-line-height);
+    }
+    &--xsmall {
+      @extend .ey-font__bold;
+      @include font-size(
+        $var-body-xs-small-size,
+        $var-body-xs-small-line-height
+      );
+    }
+    &--xxsmall {
+      @extend .ey-font__bold;
+      @include font-size(
+        $var-body-xxs-small-size,
+        $var-body-xxs-small-line-height
+      );
+    }
+  }
+}
+
+.ey-list {
+  @extend .ey-font__text--medium;
+
+  li {
+    margin-bottom: 8px;
+    position: relative;
+    @include ey-position(padding, "left", 16px);
+    @include ey-position(padding, "right", 16px);
+
+    &::after {
+      content: "\2022";
+      position: absolute;
+      top: 0;
+      @extend .ey-font__text--medium;
+      @include ey-direction(left, 0, auto);
+      @include ey-direction(right, auto, 0);
+    }
+  }
+}
+
+.ey-heading {
+  &-1 {
+    color: var(--ey-color-heading);
+    @include font-size($var-heading-h1-size, $var-heading-h1-line-height);
+    letter-spacing: -1.2px;
+
+    @include breakpoint(xs) {
+      @include font-size(
+        $var-heading-h1-size-mobile,
+        $var-heading-h1-line-height-mobile
+      );
+      letter-spacing: -0.64px;
+    }
+  }
+  &-2 {
+    color: var(--ey-color-heading);
+    @include font-size($var-heading-h2-size, $var-heading-h2-line-height);
+    letter-spacing: -0.78px;
+
+    @include breakpoint(xs) {
+      @include font-size(
+        $var-heading-h2-size-mobile,
+        $var-heading-h2-line-height-mobile
+      );
+      letter-spacing: -0.56px;
+    }
+  }
+  &-3 {
+    color: var(--ey-color-heading);
+    @include font-size($var-heading-h3-size, $var-heading-h3-line-height);
+    letter-spacing: -0.62px;
+
+    @include breakpoint(xs) {
+      @include font-size(
+        $var-heading-h3-size-mobile,
+        $var-heading-h3-line-height-mobile
+      );
+      letter-spacing: -0.5px;
+    }
+  }
+  &-4 {
+    color: var(--ey-color-heading);
+    @include font-size($var-heading-h4-size, $var-heading-h4-line-height);
+
+    @include breakpoint(xs) {
+      @include font-size(
+        $var-heading-h4-size-mobile,
+        $var-heading-h4-line-height-mobile
+      );
+    }
+  }
+  &-5 {
+    color: var(--ey-color-heading);
+    @include font-size($var-heading-h5-size, $var-heading-h5-line-height);
+
+    @include breakpoint(xs) {
+      @include font-size(
+        $var-heading-h5-size-mobile,
+        $var-heading-h5-line-height-mobile
+      );
+    }
+  }
+  &-6 {
+    color: var(--ey-color-heading);
+    @include font-size($var-heading-h6-size, $var-heading-h6-line-height);
+
+    @include breakpoint(xs) {
+      @include font-size(
+        $var-heading-h6-size-mobile,
+        $var-heading-h6-line-height-mobile
+      );
+    }
+  }
+}

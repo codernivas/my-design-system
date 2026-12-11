@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typography | EY Design System</title>
+
+    <!-- Update this path if your compiled design-system.css is stored elsewhere. -->
+    <link rel="stylesheet" href="./dist/css/design-system.css" />
+
+    <style>
+      /* Demo-page layout only. Typography styles come from design-system.css. */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f5f7;
+        color: #252525;
+        font-family: Arial, sans-serif;
+      }
+      .topbar {
+        min-height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 0 5%;
+        color: #fff;
+        background: #172d3b;
+      }
+      .brand {
+        font-weight: 700;
+        letter-spacing: 0.3px;
+      }
+      .topbar nav {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .topbar a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 13px;
+      }
+      .page {
+        width: min(1120px, calc(100% - 40px));
+        margin: 36px auto 64px;
+      }
+      .hero {
+        padding: 38px 34px;
+        border-radius: 6px;
+        color: #fff;
+        background: #17394b;
+        margin-bottom: 28px;
+      }
+      .hero h1 {
+        margin: 0 0 12px;
+        font-size: 32px;
+      }
+      .hero p {
+        max-width: 620px;
+        margin: 0;
+        line-height: 1.6;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid #e4e7eb;
+        border-radius: 6px;
+        padding: 26px;
+        margin-bottom: 24px;
+      }
+      .section-title {
+        margin: 0 0 18px;
+        color: #263746;
+        font-size: 20px;
+      }
+      .section-intro {
+        color: #606a73;
+        line-height: 1.6;
+      }
+      .sample-list {
+        display: grid;
+        gap: 0;
+      }
+      .sample-row {
+        display: grid;
+        grid-template-columns: minmax(100px, 150px) 1fr;
+        gap: 20px;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 1px solid #edf0f2;
+      }
+      .sample-row:last-child {
+        border-bottom: 0;
+      }
+      .sample-meta {
+        color: #69737c;
+        font-size: 12px;
+      }
+      .sample-meta code {
+        display: inline-block;
+        margin-top: 7px;
+        padding: 4px 6px;
+        border-radius: 3px;
+        background: #f1f3f5;
+        color: #34495a;
+        overflow-wrap: anywhere;
+      }
+      .weight-block {
+        margin-bottom: 28px;
+      }
+      .weight-block:last-child {
+        margin-bottom: 0;
+      }
+      .weight-heading {
+        margin: 0 0 8px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #b58a24;
+        color: #293b49;
+        font-size: 16px;
+        text-transform: uppercase;
+      }
+      .size-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .size-item {
+        min-width: 0;
+        padding: 14px 10px;
+        border: 1px solid #edf0f2;
+        border-radius: 4px;
+      }
+      .size-item p {
+        margin: 12px 0 0;
+        color: #707981;
+        font-size: 11px;
+      }
+      .size-item code {
+        display: block;
+        margin-top: 5px;
+        color: #34495a;
+        font-size: 10px;
+        overflow-wrap: anywhere;
+      }
+      .heading-sample {
+        padding: 18px 0;
+        border-bottom: 1px solid #edf0f2;
+      }
+      .heading-sample:last-child {
+        border-bottom: 0;
+      }
+      .heading-sample .sample-meta {
+        margin-bottom: 10px;
+      }
+      .ey-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .ey-list li {
+        margin-bottom: 8px;
+      }
+      .note {
+        padding: 12px 14px;
+        border-left: 3px solid #b58a24;
+        background: #faf8f1;
+        color: #555;
+        line-height: 1.5;
+        font-size: 13px;
+      }
+
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        margin: 18px 0;
+      }
+      .type-table {
+        width: 100%;
+        min-width: 980px;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      .type-table th {
+        padding: 13px 11px;
+        text-align: left;
+        color: #fff;
+        background: #172d3b;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .type-table td {
+        padding: 13px 11px;
+        border-bottom: 1px solid #e8ebee;
+        vertical-align: top;
+        line-height: 1.5;
+      }
+      .type-table tbody tr:nth-child(even) {
+        background: #f8f9fa;
+      }
+      .type-table td:first-child {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .type-table code {
+        color: #34495a;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+      }
+      .type-table td:nth-child(n + 3) {
+        white-space: nowrap;
+      }
+      .heading-preview {
+        padding-top: 14px;
+      }
+      .heading-preview > * {
+        margin: 18px 0;
+      }
+      .table-caption {
+        margin: 8px 0 0;
+        color: #69737c;
+        font-size: 12px;
+      }
+      @media print {
+        body {
+          background: #fff;
+        }
+        .topbar {
+          display: none;
+        }
+        .page {
+          width: 100%;
+          margin: 0;
+        }
+        .panel {
+          break-inside: avoid;
+          box-shadow: none;
+        }
+        .table-wrap {
+          overflow: visible;
+        }
+        .type-table {
+          min-width: 0;
+          font-size: 9px;
+        }
+        .type-table th,
+        .type-table td {
+          padding: 6px 5px;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .page {
+          width: min(100% - 24px, 1120px);
+          margin-top: 18px;
+        }
+        .hero,
+        .panel {
+          padding: 22px 18px;
+        }
+        .sample-row {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .size-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .topbar {
+          padding: 14px 18px;
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .topbar nav {
+          gap: 14px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="brand">EY Design System</div>
+      <nav aria-label="Main navigation">
+        <a href="#overview">Documentation</a>
+        <a href="#headings">Typography</a>
+        <a href="#font-weights">Font weights</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="hero">
+        <h1>🔤 Typography</h1>
+        <p>
+          Heading styles and font weights for consistent typography throughout
+          the design system.
+        </p>
+      </section>
+
+      <section class="panel" id="overview">
+        <h2 class="section-title">Overview</h2>
+        <p class="section-intro">
+          The EY Design System typography styles provide six heading levels and
+          five font-weight variations. Use the utility classes below to keep
+          text styling consistent across components and pages.
+        </p>
+
+        <h3>Key features</h3>
+        <ul>
+          <li>Six heading levels: H1–H6</li>
+          <li>Five font weights: Light, Book, Text, Medium and Bold</li>
+          <li>
+            Five body text sizes: Large, Medium, Small, XSmall and XXSmall
+          </li>
+          <li>
+            Responsive heading sizes using the configured mobile breakpoint
+          </li>
+          <li>
+            RTL-aware list bullet positioning through the supplied list styles
+          </li>
+        </ul>
+
+        <p class="note">
+          Font sizes and line heights below are resolved from your supplied
+          variables.scss. Font families and heading styles are applied by the
+          compiled design-system.css; this page documents and previews those
+          classes without redefining the typography tokens.
+        </p>
+      </section>
+
+      <section class="panel" id="headings">
+        <h2 class="section-title">Heading levels</h2>
+        <p class="section-intro">
+          The table shows the exact desktop and mobile heading sizes and line
+          heights defined in your supplied variables.scss file. Heading examples
+          use the Light font utility.
+        </p>
+
+        <div class="table-wrap">
+          <table class="type-table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Class</th>
+                <th>Font weight</th>
+                <th>Desktop size</th>
+                <th>Desktop line height</th>
+                <th>Mobile size</th>
+                <th>Mobile line height</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>H1</td>
+                <td><code>ey-heading-1 ey-font__light</code></td>
+                <td>250</td>
+                <td>60px</td>
+                <td>80px</td>
+                <td>32px</td>
+                <td>48px</td>
+              </tr>
+              <tr>
+                <td>H2</td>
+                <td><code>ey-heading-2 ey-font__light</code></td>
+                <td>250</td>
+                <td>48px</td>
+                <td>64px</td>
+                <td>28px</td>
+                <td>40px</td>
+              </tr>
+              <tr>
+                <td>H3</td>
+                <td><code>ey-heading-3 ey-font__light</code></td>
+                <td>250</td>
+                <td>40px</td>
+                <td>48px</td>
+                <td>24px</td>
+                <td>32px</td>
+              </tr>
+              <tr>
+                <td>H4</td>
+                <td><code>ey-heading-4 ey-font__light</code></td>
+                <td>250</td>
+                <td>32px</td>
+                <td>40px</td>
+                <td>22px</td>
+                <td>32px</td>
+              </tr>
+              <tr>
+                <td>H5</td>
+                <td><code>ey-heading-5 ey-font__light</code></td>
+                <td>250</td>
+                <td>24px</td>
+                <td>32px</td>
+                <td>20px</td>
+                <td>24px</td>
+              </tr>
+              <tr>
+                <td>H6</td>
+                <td><code>ey-heading-6 ey-font__light</code></td>
+                <td>250</td>
+                <td>20px</td>
+                <td>24px</td>
+                <td>18px</td>
+                <td>24px</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="heading-preview">
+          <h1 class="ey-heading-1">Heading H1</h1>
+          <h2 class="ey-heading-2">Heading H2</h2>
+          <h3 class="ey-heading-3">Heading H3</h3>
+          <h4 class="ey-heading-4">Heading H4</h4>
+          <h5 class="ey-heading-5">Heading H5</h5>
+          <h6 class="ey-heading-6">Heading H6</h6>
+        </div>
+      </section>
+
+      <section class="panel" id="font-weights">
+        <h2 class="section-title">Font weight variations</h2>
+        <p class="section-intro">
+          The body typography utilities provide five font families and five
+          sizes. Your SCSS does not define separate mobile body tokens, so the
+          mobile columns use the same values.
+        </p>
+
+        <div class="table-wrap">
+          <table class="type-table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Class</th>
+                <th>Font weight</th>
+                <th>Desktop size</th>
+                <th>Desktop line height</th>
+                <th>Mobile size</th>
+                <th>Mobile line height</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Body Large</td>
+                <td><code>ey-font__light--large</code></td>
+                <td>250</td>
+                <td>18px</td>
+                <td>24px</td>
+                <td>18px</td>
+                <td>24px</td>
+              </tr>
+              <tr>
+                <td>Body Medium</td>
+                <td><code>ey-font__light--medium</code></td>
+                <td>250</td>
+                <td>16px</td>
+                <td>24px</td>
+                <td>16px</td>
+                <td>24px</td>
+              </tr>
+              <tr>
+                <td>Body Small</td>
+                <td><code>ey-font__light--small</code></td>
+                <td>250</td>
+                <td>14px</td>
+                <td>20px</td>
+                <td>14px</td>
+                <td>20px</td>
+              </tr>
+              <tr>
+                <td>Body XSmall</td>
+                <td><code>ey-font__light--xsmall</code></td>
+                <td>250</td>
+                <td>12px</td>
+                <td>16px</td>
+                <td>12px</td>
+                <td>16px</td>
+              </tr>
+              <tr>
+                <td>Body XXSmall</td>
+                <td><code>ey-font__light--xxsmall</code></td>
+                <td>250</td>
+                <td>11px</td>
+                <td>16px</td>
+                <td>11px</td>
+                <td>16px</td>
+              </tr>
+              <tr>
+                <td>Body Large</td>
+                <td><code>ey-font__book--large</code></td>
+                <td>350</td>
+                <td>18px</td>
+                <td>24px</td>
+                <td>18px</td>
+                <td>24px</td>
+              </tr>
+              <tr>
+                <td>Body Medium</td>
+                <td><code>ey-font__book--medium</code></td>
+                <td>350</td>
+                <td>16px</td>
+                <td>24px</td>
+                <td>16px</td>
+                <td>24px</td>
+              </tr>
+              <tr>
+                <td>Body Small</td>
+                <td><code>ey-font__book--small</code></td>
+                <td>350</td>
+                <td>14px</td>
+                <td>20px</td>
+                <td>14px</td>
+                <td>20px</td>
+              </tr>
+              <tr>
+                <td>Body XSmall</td>
+                <td><code>ey-font__book--xsmall</code></td>
+                <td>350</td>
+                <td>12px</td>
+                <td>16px</td>
+                <td>12px</td>
+                <td>16px</td>
+              </tr>
+              <tr>
+                <td>Body XXSmall</td>
+                <td><code>ey-font__book--xxsmall</code></td>
+                <td>350</td>
+                <td>11px</td>
+                <td>16px</td>
+                <td>11px</td>
+                <td>16px</td>
+              </tr>
+              <tr>
+                <td>Body Large</td>
+                <td><code>ey-font__text--large</code></td>
+                <td>400</td>
+                <td>18px</td>
+                <td>24px</td>
+                <td>18px</td>
+                <td>24px</td>
+              </tr>
+              <tr>
+                <td>Body Medium</td>
+                <td><code>ey-font__text--medium</code></td>
+                <td>400</td>
+                <td>16px</td>
+                <td>24px</td>
+                <td>16px</td>
+                <td>24px</td>
+              </tr>
+              <tr>
+                <td>Body Small</td>
+                <td><code>ey-font__text--small</code></td>
+                <td>400</td>
+                <td>14px</td>
+                <td>20px</td>
+                <td>14px</td>
+                <td>20px</td>
+              </tr>
+              <tr>
+                <td>Body XSmall</td>
+                <td><code>ey-font__text--xsmall</code></td>
+                <td>400</td>
+                <td>12px</td>
+                <td>16px</td>
+                <td>12px</td>
+                <td>16px</td>
+              </tr>
+              <tr>
+                <td>Body XXSmall</td>
+                <td><code>ey-font__text--xxsmall</code></td>
+                <td>400</td>
+                <td>11px</td>
+                <td>16px</td>
+                <td>11px</td>
+                <td>16px</td>
+              </tr>
+              <tr>
+                <td>Body Large</td>
+                <td><code>ey-font__medium--large</code></td>
+                <td>500</td>
+                <td>18px</td>
+                <td>24px</td>
+                <td>18px</td>
+                <td>24px</td>
+              </tr>
+              <tr>
+                <td>Body Medium</td>
+                <td><code>ey-font__medium--medium</code></td>
+                <td>500</td>
+                <td>16px</td>
+                <td>24px</td>
+                <td>16px</td>
+                <td>24px</td>
+              </tr>
+              <tr>
+                <td>Body Small</td>
+                <td><code>ey-font__medium--small</code></td>
+                <td>500</td>
+                <td>14px</td>
+                <td>20px</td>
+                <td>14px</td>
+                <td>20px</td>
+              </tr>
+              <tr>
+                <td>Body XSmall</td>
+                <td><code>ey-font__medium--xsmall</code></td>
+                <td>500</td>
+                <td>12px</td>
+                <td>16px</td>
+                <td>12px</td>
+                <td>16px</td>
+              </tr>
+              <tr>
+                <td>Body XXSmall</td>
+                <td><code>ey-font__medium--xxsmall</code></td>
+                <td>500</td>
+                <td>11px</td>
+                <td>16px</td>
+                <td>11px</td>
+                <td>16px</td>
+              </tr>
+              <tr>
+                <td>Body Large</td>
+                <td><code>ey-font__bold--large</code></td>
+                <td>700</td>
+                <td>18px</td>
+                <td>24px</td>
+                <td>18px</td>
+                <td>24px</td>
+              </tr>
+              <tr>
+                <td>Body Medium</td>
+                <td><code>ey-font__bold--medium</code></td>
+                <td>700</td>
+                <td>16px</td>
+                <td>24px</td>
+                <td>16px</td>
+                <td>24px</td>
+              </tr>
+              <tr>
+                <td>Body Small</td>
+                <td><code>ey-font__bold--small</code></td>
+                <td>700</td>
+                <td>14px</td>
+                <td>20px</td>
+                <td>14px</td>
+                <td>20px</td>
+              </tr>
+              <tr>
+                <td>Body XSmall</td>
+                <td><code>ey-font__bold--xsmall</code></td>
+                <td>700</td>
+                <td>12px</td>
+                <td>16px</td>
+                <td>12px</td>
+                <td>16px</td>
+              </tr>
+              <tr>
+                <td>Body XXSmall</td>
+                <td><code>ey-font__bold--xxsmall</code></td>
+                <td>700</td>
+                <td>11px</td>
+                <td>16px</td>
+                <td>11px</td>
+                <td>16px</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="lists">
+        <h2 class="section-title">RTL list preview</h2>
+
+        <ul class="ey-list" dir="rtl" lang="ar">
+          <li>عنصر القائمة الأول لتوضيح اتجاه التعداد من اليمين إلى اليسار.</li>
+          <li>عنصر القائمة الثاني لعرض المسافة بين عناصر القائمة.</li>
+        </ul>
+
+        <p class="note">
+          The SCSS defines the list typography through
+          <code>@extend .ey-font__text--medium</code>. The supplied variables
+          therefore resolve the list to 16px font size and 24px line height. A
+          numeric font-weight value is not specified by the supplied SCSS, so
+          the table identifies the font face as Text instead of assuming a
+          numeric weight.
+        </p>
+      </section>
+
+      <section class="panel" id="body-copy">
+        <h2 class="section-title">Body text example</h2>
+        <p class="ey-font__text--large">
+          Large body text: Clear communication starts with a consistent
+          typography system.
+        </p>
+        <p class="ey-font__text--medium">
+          Medium body text: Use the available font utilities for paragraphs and
+          supporting content.
+        </p>
+        <p class="ey-font__text--small">
+          Small body text: Keep secondary information readable and consistent.
+        </p>
+        <p class="ey-font__text--xsmall">
+          XSmall body text: Supporting labels and compact descriptions.
+        </p>
+        <p class="ey-font__text--xxsmall">
+          XXSmall body text: Fine print and compact metadata.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
