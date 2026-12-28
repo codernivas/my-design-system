@@ -3,4 +3,12 @@ $var-container-width: 1076px;
 
 @import "./core/all";
 
-@import "./atoms/typography/typography"
+
+@import "./atoms/typography/typography";
+@import "./atoms/button/button";
+@import "./atoms/divider/divider";
+
+// @import "./molecules/chips/chips";
+// @import "./molecules/chips/chips";
+@import "./core/ui.theme/dark";
+@import "./core/ui.theme/light";

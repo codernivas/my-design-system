@@ -1,0 +1,294 @@
+
+/* =========================================================
+   EY BUTTON COMPONENT
+   Component: ey-button
+
+   Default:
+   Primary / Medium / Rounded
+
+   Variants:
+   Primary / Secondary / Inverse / Secondary Inverse
+
+   Shapes:
+   Rounded / Rectangle
+
+   Sizes:
+   XSmall / Small / Medium / Large
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   Base Button
+--------------------------------------------------------- */
+
+.ey-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  box-sizing: border-box;
+
+  min-height: 44px;
+  padding: 0 20px;
+  gap: 8px;
+
+  margin: 0;
+  border: 1px solid var(--ey-button-primary-border, #ffe600);
+  border-radius: 999px;
+
+  background-color: var(--ey-button-primary-bg, #ffe600);
+  color: var(--ey-button-primary-text, #2e2e38);
+
+  @extend .ey-font__medium--medium;
+
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+
+  cursor: pointer;
+  user-select: none;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ey-button-focus, #2e2e38);
+    outline-offset: 3px;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+
+  /* -------------------------------------------------------
+     Shape
+     Default: Rounded
+  ------------------------------------------------------- */
+
+  &--rectangle {
+    border-radius: 8px;
+  }
+
+
+  /* -------------------------------------------------------
+     Primary
+     Default variant
+  ------------------------------------------------------- */
+
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--ey-button-primary-hover-bg, #f5d900);
+    border-color: var(--ey-button-primary-hover-border, #f5d900);
+  }
+
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--ey-button-primary-active-bg, #e6cc00);
+  }
+
+
+  /* -------------------------------------------------------
+     Secondary
+  ------------------------------------------------------- */
+
+  &--secondary {
+    background-color: var(--ey-button-secondary-bg, #ffffff);
+    border-color: var(--ey-button-secondary-border, #2e2e38);
+    color: var(--ey-button-secondary-text, #2e2e38);
+
+    &:hover:not(:disabled):not([aria-disabled="true"]) {
+      background-color: var(--ey-button-secondary-hover-bg, #f2f2f2);
+      border-color: var(--ey-button-secondary-hover-border, #2e2e38);
+    }
+
+    &:active:not(:disabled):not([aria-disabled="true"]) {
+      background-color: var(--ey-button-secondary-active-bg, #e6e6e6);
+    }
+  }
+
+
+  /* -------------------------------------------------------
+     Inverse
+  ------------------------------------------------------- */
+
+  &--inverse {
+    background-color: var(--ey-button-inverse-bg, #2e2e38);
+    border-color: var(--ey-button-inverse-border, #2e2e38);
+    color: var(--ey-button-inverse-text, #ffffff);
+
+    &:hover:not(:disabled):not([aria-disabled="true"]) {
+      background-color: var(--ey-button-inverse-hover-bg, #41414d);
+      border-color: var(--ey-button-inverse-hover-border, #41414d);
+    }
+
+    &:active:not(:disabled):not([aria-disabled="true"]) {
+      background-color: var(--ey-button-inverse-active-bg, #1c1c24);
+    }
+  }
+
+
+  /* -------------------------------------------------------
+     Secondary Inverse
+     Transparent outlined button
+  ------------------------------------------------------- */
+
+  &--secondary--inverse {
+    background-color: transparent;
+    border-color: var(--ey-button-secondary-inverse-border, #ffffff);
+    color: var(--ey-button-secondary-inverse-text, #ffffff);
+
+    &:hover:not(:disabled):not([aria-disabled="true"]) {
+      background-color: var(--ey-button-secondary-inverse-hover-bg, rgba(255, 255, 255, 0.12));
+      border-color: var(--ey-button-secondary-inverse-hover-border, #ffffff);
+    }
+
+    &:active:not(:disabled):not([aria-disabled="true"]) {
+      background-color: var(--ey-button-secondary-inverse-active-bg, rgba(255, 255, 255, 0.2));
+    }
+  }
+
+
+  /* -------------------------------------------------------
+     Sizes
+     Default: Medium
+  ------------------------------------------------------- */
+
+  &--xsmall {
+    min-height: 28px;
+    padding: 0 12px;
+    gap: 4px;
+
+    @extend .ey-font__medium--xsmall;
+  }
+
+  &--small {
+    min-height: 36px;
+    padding: 0 16px;
+    gap: 6px;
+
+    @extend .ey-font__medium--small;
+  }
+
+  &--large {
+    min-height: 52px;
+    padding: 0 24px;
+    gap: 8px;
+
+    @extend .ey-font__medium--large;
+  }
+
+
+  /* -------------------------------------------------------
+     Icon
+  ------------------------------------------------------- */
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: currentColor;
+    }
+  }
+
+
+  /* -------------------------------------------------------
+     Icon Only Button
+  ------------------------------------------------------- */
+
+  &--icon {
+    flex-shrink: 0;
+    padding: 0;
+
+    .ey-button__icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    &.ey-button--xsmall {
+      width: 28px;
+      min-width: 28px;
+      min-height: 28px;
+
+      .ey-button__icon {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
+    &.ey-button--small {
+      width: 36px;
+      min-width: 36px;
+      min-height: 36px;
+
+      .ey-button__icon {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    &:not(.ey-button--xsmall):not(.ey-button--small):not(.ey-button--large) {
+      width: 44px;
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    &.ey-button--large {
+      width: 52px;
+      min-width: 52px;
+      min-height: 52px;
+
+      .ey-button__icon {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+
+
+  /* -------------------------------------------------------
+     Full Width
+  ------------------------------------------------------- */
+
+  &--full-width {
+    display: flex;
+    width: 100%;
+  }
+
+
+  /* -------------------------------------------------------
+     Disabled
+  ------------------------------------------------------- */
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    background-color: var(--ey-button-disabled-bg, #e6e6e6);
+    border-color: var(--ey-button-disabled-border, #e6e6e6);
+    color: var(--ey-button-disabled-text, #858585);
+
+    opacity: 1;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+    transform: none;
+  }
+}

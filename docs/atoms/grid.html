@@ -1,0 +1,1369 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid | Design System</title>
+    <link rel="stylesheet" href="../../dist/css/index.min.css" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #f8f9fa;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background-color: #263a46;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 16px 20px;
+      }
+
+      .logo {
+        font-size: 20px;
+        font-weight: 700;
+        color: white;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      header nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+
+      header nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+        font-size: 14px;
+      }
+
+      header nav a:hover {
+        color: #b08747;
+      }
+
+      .version-badge {
+        background-color: #b08747;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .sidebar {
+        top: 60px;
+        height: calc(100vh - 60px);
+      }
+
+      .main-container {
+        display: flex;
+        max-width: 1400px;
+        margin: 0 auto;
+        min-height: calc(100vh - 80px);
+      }
+
+      .content {
+        flex: 1;
+        padding: 50px 40px;
+        background-color: #f8f9fa;
+      }
+
+      .page-header {
+        margin-bottom: 50px;
+        background: linear-gradient(135deg, #263a46, #34556f);
+        color: white;
+        padding: 50px 40px;
+        border-radius: 8px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .page-header::after {
+        content: "🎨";
+        position: absolute;
+        right: 40px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 100px;
+        opacity: 0.08;
+      }
+
+      .page-header h1 {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .page-header p {
+        font-size: 18px;
+        opacity: 0.9;
+        max-width: 600px;
+      }
+
+      /* Token Sections */
+      .token-section {
+        margin-bottom: 50px;
+      }
+
+      .token-section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .token-section-header h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #263a46;
+      }
+
+      .token-badge {
+        background: linear-gradient(135deg, #b08747, #d4a574);
+        color: white;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .token-section-desc {
+        font-size: 15px;
+        color: #666;
+        margin-bottom: 24px;
+        line-height: 1.7;
+      }
+
+      .token-source {
+        font-size: 12px;
+        color: #999;
+        margin-bottom: 24px;
+        font-family: "SF Mono", Monaco, Consolas, monospace;
+      }
+
+      .token-source code {
+        background: #eee;
+        padding: 2px 8px;
+        border-radius: 4px;
+      }
+
+      /* Color Palette Grid */
+      .color-palette {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .color-group-label {
+        font-size: 16px;
+        font-weight: 700;
+        color: #263a46;
+        margin: 24px 0 12px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #e9ecef;
+      }
+
+      .color-group-label:first-child {
+        margin-top: 0;
+      }
+
+      .color-swatch {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #e9ecef;
+        background: white;
+        transition: all 0.2s;
+      }
+
+      .color-swatch:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        transform: translateY(-2px);
+      }
+
+      .color-swatch-preview {
+        height: 64px;
+        position: relative;
+      }
+
+      .color-swatch-info {
+        padding: 10px 12px;
+      }
+
+      .color-swatch-name {
+        font-size: 12px;
+        font-weight: 600;
+        color: #263a46;
+        margin-bottom: 2px;
+        word-break: break-all;
+      }
+
+      .color-swatch-value {
+        font-size: 11px;
+        color: #999;
+        font-family: "SF Mono", Monaco, Consolas, monospace;
+      }
+
+      /* Token Table */
+      .token-table-wrapper {
+        overflow-x: auto;
+        border-radius: 10px;
+        border: 1px solid #e9ecef;
+        background: white;
+      }
+
+      .token-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      .token-table th {
+        background: #263a46;
+        color: white;
+        text-align: left;
+        padding: 12px 16px;
+        font-weight: 600;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .token-table td {
+        padding: 10px 16px;
+        border-bottom: 1px solid #f0f2f5;
+        vertical-align: middle;
+      }
+
+      .token-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .token-table tr:hover td {
+        background: #f9fafb;
+      }
+
+      .token-name {
+        font-family: "SF Mono", Monaco, Consolas, monospace;
+        font-size: 12px;
+        color: #b08747;
+        font-weight: 500;
+      }
+
+      .token-value {
+        font-family: "SF Mono", Monaco, Consolas, monospace;
+        font-size: 12px;
+        color: #495057;
+      }
+
+      .token-preview {
+        display: inline-block;
+        vertical-align: middle;
+      }
+
+      .space-preview {
+        background: #b08747;
+        height: 12px;
+        border-radius: 2px;
+        display: inline-block;
+        min-width: 2px;
+      }
+
+      .radius-preview {
+        width: 40px;
+        height: 40px;
+        background: #e8eff2;
+        border: 2px solid #263a46;
+        display: inline-block;
+      }
+
+      .shadow-preview {
+        width: 60px;
+        height: 32px;
+        background: white;
+        border-radius: 6px;
+        display: inline-block;
+      }
+
+      .font-preview {
+        color: #263a46;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #263a46;
+        color: white;
+        padding: 40px;
+        margin-top: 50px;
+        text-align: center;
+        font-size: 13px;
+      }
+
+      footer a {
+        color: #b08747;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      footer a:hover {
+        color: #d4a574;
+      }
+
+      @media (max-width: 991px) {
+        .content {
+          padding: 30px 20px;
+        }
+
+        .page-header {
+          padding: 30px 20px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .content {
+          padding: 20px;
+        }
+
+        .page-header h1 {
+          font-size: 32px;
+        }
+
+        .page-header::after {
+          display: none;
+        }
+
+        .color-palette {
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        }
+      }
+
+      a:focus,
+      button:focus {
+        outline: 2px solid #b08747;
+        outline-offset: 2px;
+      }
+
+      .grid-demo {
+        margin: 30px 0;
+      }
+
+      .grid-demo .demo-row {
+        display: flex;
+        margin-bottom: 10px;
+        gap: 8px;
+      }
+
+      .grid-demo .demo-col {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+        background-color: #e8d4b8;
+        border: 1px solid #b08747;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #263a46;
+        flex: 1;
+      }
+
+      .grid-demo .demo-col.full {
+        flex: 0 0 100%;
+      }
+
+      .grid-demo .demo-col.half {
+        flex: 0 0 calc(50% - 4px);
+      }
+
+      .grid-demo .demo-col.third {
+        flex: 0 0 calc(33.333% - 5px);
+      }
+
+      .grid-demo .demo-col.quarter {
+        flex: 0 0 calc(25% - 6px);
+      }
+
+      .grid-demo .demo-col.sixth {
+        flex: 0 0 calc(16.666% - 7px);
+      }
+
+      .grid-demo .demo-col.two-third {
+        flex: 0 0 calc(66.666% - 4px);
+      }
+
+      .grid-demo .demo-col.three-quarter {
+        flex: 0 0 calc(75% - 6px);
+      }
+
+      .real-grid-demo {
+        margin: 20px 0;
+      }
+
+      .real-grid-demo .ey-row > div {
+        background-color: #e8d4b8;
+        border: 1px solid #b08747;
+        padding: 20px;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 4px;
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .real-grid-demo .ey-row > div:nth-child(2n) {
+        background-color: #f4d690;
+      }
+
+      .note,
+      .tip,
+      .warning {
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 4px;
+        border-left: 4px solid;
+      }
+
+      .note {
+        background-color: #e6f7ff;
+        border-left-color: #1890ff;
+        color: #0050b3;
+      }
+
+      .tip {
+        background-color: #f6ffed;
+        border-left-color: #52c41a;
+        color: #274e0f;
+      }
+
+      .warning {
+        background-color: #fff7e6;
+        border-left-color: #faad14;
+        color: #7d4e0f;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+
+      th {
+        background-color: #f5f7fa;
+        font-weight: 600;
+        color: #263a46;
+      }
+
+      tr:hover {
+        background-color: #f9f9f9;
+      }
+
+      .class-reference {
+        background-color: #f5f7fa;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 4px;
+        border-left: 3px solid #b08747;
+      }
+
+      .class-reference strong {
+        color: #263a46;
+        font-family: monospace;
+      }
+
+      .breakpoint-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin: 20px 0;
+      }
+
+      .breakpoint-card {
+        background: linear-gradient(135deg, #263a46, #34556f);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .breakpoint-card h4 {
+        margin: 0 0 10px 0;
+        font-size: 18px;
+      }
+
+      .breakpoint-card p {
+        margin: 0;
+        font-size: 12px;
+        opacity: 0.9;
+      }
+
+      .breakpoint-card .size {
+        color: #b08747;
+        font-weight: 600;
+        font-size: 14px;
+        margin-top: 10px;
+      }
+
+      .copy-btn {
+        background-color: #b08747;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        margin-left: 10px;
+      }
+
+      .copy-btn:hover {
+        background-color: #9d7a3a;
+      }
+    </style>
+  </head>
+
+  <body>
+     <!-- Page Header -->
+    <div class="page-header">
+      <h1>🎨 Grid System</h1>
+      <p>
+        The foundational visual primitives of the Etihad Design System — colors,
+        spacing, typography scales, breakpoints, borders, and shadows sourced
+        directly from SCSS variables and CSS custom properties.
+      </p>
+    </div>
+    <div class="grid-dev-container">
+      <!-- Foundation Section Header -->
+      <div style="margin-bottom: 40px">
+        <h2
+          style="
+            font-size: 28px;
+            font-weight: 700;
+            color: #263a46;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #b08747;
+            padding-bottom: 15px;
+          "
+        >
+          📚 Foundation
+        </h2>
+        <p style="font-size: 16px; color: #666; line-height: 1.6">
+          Core concepts and fundamental principles of the grid system
+        </p>
+      </div>
+
+      <!-- Overview Section -->
+      <div class="section" id="overview">
+        <h2>Overview</h2>
+        <p>
+          The Etihad Element Design System uses a
+          <strong>12-column responsive grid system</strong> based on
+          <strong>flexbox</strong>. It provides flexible, mobile-first layouts
+          with support for multiple breakpoints and alignment options.
+        </p>
+
+        <h3>Key Features</h3>
+        <ul>
+          <li>✅ 12-column flexible grid system</li>
+          <li>✅ 5 responsive breakpoints (xs, sm, md, lg, xl)</li>
+          <li>✅ Flexbox-based for modern browser support</li>
+          <li>✅ Mobile-first approach</li>
+          <li>✅ Support for column offset and reordering</li>
+          <li>✅ Built-in alignment and distribution utilities</li>
+          <li>✅ Visibility classes for responsive hiding/showing</li>
+        </ul>
+      </div>
+
+      <!-- Getting Started Section -->
+      <div class="section" id="getting-started">
+        <h2>Getting Started</h2>
+
+        <h3>Basic Structure</h3>
+        <p>
+          The grid consists of <strong>rows</strong> and
+          <strong>columns</strong>:
+        </p>
+
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-row"&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-12 ey-column-md-6"&gt;Column
+            1&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-12 ey-column-md-6"&gt;Column
+            2&lt;/div&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+
+        <div class="real-grid-demo">
+          <div class="ey-row">
+            <div class="ey-column-xs-12 ey-column-md-6">Column 1</div>
+            <div class="ey-column-xs-12 ey-column-md-6">Column 2</div>
+          </div>
+        </div>
+
+        <div class="tip">
+          <strong>Tip:</strong> Always use <code>.ey-row</code> as the container
+          and
+          <code>.ey-column-*</code>
+          classes for child elements.
+        </div>
+      </div>
+
+      <!-- Breakpoints Section -->
+      <div class="section" id="breakpoints">
+        <h2>Responsive Breakpoints</h2>
+        <p>
+          The grid system supports 5 responsive breakpoints. Use these prefixes
+          to create responsive layouts:
+        </p>
+
+        <div class="breakpoint-grid">
+          <div class="breakpoint-card">
+            <h4>XS</h4>
+            <p>Extra Small (Mobile)</p>
+            <div class="size">0 - 576px</div>
+          </div>
+          <div class="breakpoint-card">
+            <h4>SM</h4>
+            <p>Small (Tablet)</p>
+            <div class="size">577px - 992px</div>
+          </div>
+          <div class="breakpoint-card">
+            <h4>MD</h4>
+            <p>Medium (Small Desktop)</p>
+            <div class="size">993px - 1200px</div>
+          </div>
+          <div class="breakpoint-card">
+            <h4>LG</h4>
+            <p>Large (Desktop)</p>
+            <div class="size">1201px - 1400px</div>
+          </div>
+          <div class="breakpoint-card">
+            <h4>XL</h4>
+            <p>Extra Large (Large Desktop)</p>
+            <div class="size">1401px+</div>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>Mobile-First Approach:</strong> Always design for mobile first
+          and add breakpoints as screens get larger.
+        </div>
+      </div>
+
+      <!-- Atoms Section Header -->
+      <div style="margin-bottom: 40px; margin-top: 50px">
+        <h2
+          style="
+            font-size: 28px;
+            font-weight: 700;
+            color: #263a46;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #b08747;
+            padding-bottom: 15px;
+          "
+        >
+          ⚛️ Atoms
+        </h2>
+        <p style="font-size: 16px; color: #666; line-height: 1.6">
+          Basic building blocks: rows and columns
+        </p>
+      </div>
+
+      <!-- Row Classes Section -->
+      <div class="section" id="rows">
+        <h2>Row Classes</h2>
+        <p>Configure row behavior with these utility classes:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Description</th>
+              <th>Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>.ey-row</code></td>
+              <td>Define element as a row container</td>
+              <td>Required for all grid layouts</td>
+            </tr>
+            <tr>
+              <td><code>.reverse</code></td>
+              <td>Reverse the order of children</td>
+              <td>Reorder items without HTML changes</td>
+            </tr>
+            <tr>
+              <td><code>.flex-column</code></td>
+              <td>Stack items vertically</td>
+              <td>Vertical layouts</td>
+            </tr>
+            <tr>
+              <td><code>.natural-height</code></td>
+              <td>Children heights match their content</td>
+              <td>Flexible height layouts</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Example: Reverse Order</h3>
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-row reverse"&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column"&gt;First (displays
+            last)&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column"&gt;Second (displays
+            first)&lt;/div&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+      </div>
+
+      <!-- Column Classes Section -->
+      <div class="section" id="columns">
+        <h2>Column Classes</h2>
+
+        <h3>Basic Column Types</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>.ey-column</code></td>
+              <td>Auto-width column (equal share)</td>
+            </tr>
+            <tr>
+              <td><code>.ey-column-xs</code></td>
+              <td>Auto-width on XS and up</td>
+            </tr>
+            <tr>
+              <td><code>.ey-column-sm</code></td>
+              <td>Auto-width on SM and up</td>
+            </tr>
+            <tr>
+              <td><code>.ey-column-md</code></td>
+              <td>Auto-width on MD and up</td>
+            </tr>
+            <tr>
+              <td><code>.ey-column-lg</code></td>
+              <td>Auto-width on LG and up</td>
+            </tr>
+            <tr>
+              <td><code>.ey-column-xl</code></td>
+              <td>Auto-width on XL screens</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Auto Width Example</h3>
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-row"&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column"&gt;&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column"&gt;&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column"&gt;&lt;/div&gt;<br />
+            &lt;/div&gt; &lt;!-- Each column gets 33.33% width --&gt;
+          </code>
+        </div>
+
+        <div class="real-grid-demo">
+          <div class="ey-row">
+            <div class="ey-column">Auto 1</div>
+            <div class="ey-column">Auto 2</div>
+            <div class="ey-column">Auto 3</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Molecules Section Header -->
+      <div style="margin-bottom: 40px; margin-top: 50px">
+        <h2
+          style="
+            font-size: 28px;
+            font-weight: 700;
+            color: #263a46;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #b08747;
+            padding-bottom: 15px;
+          "
+        >
+          🧬 Molecules
+        </h2>
+        <p style="font-size: 16px; color: #666; line-height: 1.6">
+          Combining components: sizing, spacing, and alignment
+        </p>
+      </div>
+
+      <!-- Column Sizing Section -->
+      <div class="section" id="sizing">
+        <h2>Column Sizing</h2>
+
+        <h3>Fixed Column Widths</h3>
+        <p>Specify exact column widths using numbers 1-12:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Number</th>
+              <th>Width</th>
+              <th>Class Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>8.33%</td>
+              <td><code>.ey-column-xs-1</code></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>25%</td>
+              <td><code>.ey-column-xs-3</code></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>50%</td>
+              <td><code>.ey-column-xs-6</code></td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>75%</td>
+              <td><code>.ey-column-xs-9</code></td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>100%</td>
+              <td><code>.ey-column-xs-12</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Responsive Sizing Example</h3>
+        <p>Different widths at different breakpoints:</p>
+
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-row"&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-12 ey-column-sm-6
+            ey-column-md-4 ey-column-lg-3"&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;Responsive Column<br />
+            &nbsp;&nbsp;&lt;/div&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+
+        <p><strong>At different breakpoints:</strong></p>
+        <ul>
+          <li>XS (0-575px): Full width (12 columns)</li>
+          <li>SM (576px): Half width (6 columns)</li>
+          <li>MD (768px): One third (4 columns)</li>
+          <li>LG (992px): One quarter (3 columns)</li>
+        </ul>
+
+        <div class="real-grid-demo">
+          <div class="ey-row">
+            <div
+              class="ey-column-xs-12 ey-column-sm-6 ey-column-md-4 ey-column-lg-3"
+            >
+              Responsive
+            </div>
+            <div
+              class="ey-column-xs-12 ey-column-sm-6 ey-column-md-8 ey-column-lg-9"
+            >
+              Responsive
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column Offset Section -->
+      <div class="section" id="offset">
+        <h2>Column Offset</h2>
+        <p>Add left margin to shift columns using offset classes:</p>
+
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-row"&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-offset-3
+            ey-column-xs-9"&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;Shifted 3 columns from left<br />
+            &nbsp;&nbsp;&lt;/div&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+
+        <div class="real-grid-demo">
+          <div class="ey-row">
+            <div class="ey-column-xs-offset-3 ey-column-xs-9">Offset 3</div>
+          </div>
+          <div class="ey-row">
+            <div class="ey-column-xs-offset-6 ey-column-xs-6">Offset 6</div>
+          </div>
+        </div>
+
+        <h3>Responsive Offset</h3>
+        <p>Use different offsets at different breakpoints:</p>
+
+        <div class="code-example">
+          <code>
+            .ey-column-xs-offset-12 &lt;!-- Hide on mobile --&gt;<br />
+            .ey-column-sm-offset-6 &lt;!-- Offset on tablets --&gt;<br />
+            .ey-column-md-offset-3 &lt;!-- Offset on tablets landscape --&gt;<br />
+            .ey-column-lg-offset-0 &lt;!-- No offset on desktop --&gt;
+          </code>
+        </div>
+      </div>
+
+      <!-- Alignment Section -->
+      <div class="section" id="alignment">
+        <h2>Alignment</h2>
+
+        <h3>Horizontal Alignment</h3>
+        <p>Align columns horizontally within a row:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>.start-*</code></td>
+              <td>Align to start/left</td>
+            </tr>
+            <tr>
+              <td><code>.center-*</code></td>
+              <td>Align to center</td>
+            </tr>
+            <tr>
+              <td><code>.end-*</code></td>
+              <td>Align to end/right</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-row center-xs"&gt;<br />
+            &nbsp;&nbsp;&lt;div
+            class="ey-column-xs-6"&gt;Centered&lt;/div&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+
+        <div class="real-grid-demo">
+          <div class="ey-row center-xs">
+            <div class="ey-column-xs-6">Centered</div>
+          </div>
+        </div>
+
+        <h3>Vertical Alignment</h3>
+        <p>Align columns vertically within a row:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>.top-*</code></td>
+              <td>Align to top</td>
+            </tr>
+            <tr>
+              <td><code>.middle-*</code></td>
+              <td>Align to middle</td>
+            </tr>
+            <tr>
+              <td><code>.bottom-*</code></td>
+              <td>Align to bottom</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-row middle-xs" style="height: 150px;"&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column"&gt;Vertically
+            Centered&lt;/div&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+
+        <h3>Responsive Alignment</h3>
+        <p>Mix different alignment classes for different breakpoints:</p>
+
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-row start-xs center-sm end-md middle-lg"&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-6"&gt;Responsive
+            Alignment&lt;/div&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+      </div>
+
+      <!-- Distribution Section -->
+      <div class="section" id="distribution">
+        <h2>Distribution</h2>
+        <p>Distribute space between or around columns:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>.around-*</code></td>
+              <td>Equal space around each column</td>
+            </tr>
+            <tr>
+              <td><code>.between-*</code></td>
+              <td>Equal space between columns</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="code-example">
+          <code>
+            &lt;!-- Space around items --&gt;<br />
+            &lt;div class="ey-row around-xs"&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-3"&gt;&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-3"&gt;&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-3"&gt;&lt;/div&gt;<br />
+            &lt;/div&gt;<br />
+            <br />
+            &lt;!-- Space between items --&gt;<br />
+            &lt;div class="ey-row between-xs"&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-3"&gt;&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-3"&gt;&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-3"&gt;&lt;/div&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+      </div>
+
+      <!-- Organisms Section Header -->
+      <div style="margin-bottom: 40px; margin-top: 50px">
+        <h2
+          style="
+            font-size: 28px;
+            font-weight: 700;
+            color: #263a46;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #b08747;
+            padding-bottom: 15px;
+          "
+        >
+          🌍 Organisms
+        </h2>
+        <p style="font-size: 16px; color: #666; line-height: 1.6">
+          Complex patterns: ordering, visibility, and advanced layouts
+        </p>
+      </div>
+
+      <!-- Ordering Section -->
+      <div class="section" id="ordering">
+        <h2>Reordering Columns</h2>
+        <p>Change the visual order of columns without modifying HTML:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>.first-*</code></td>
+              <td>Move column to first position</td>
+            </tr>
+            <tr>
+              <td><code>.last-*</code></td>
+              <td>Move column to last position</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-row"&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column"&gt;1&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column last-xs"&gt;2 (displays last on
+            mobile)&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column"&gt;3&lt;/div&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+
+        <h3>Responsive Reordering</h3>
+        <p>Different order on different breakpoints:</p>
+
+        <div class="code-example">
+          <code>
+            .first-xs &lt;!-- First on mobile --&gt;<br />
+            .last-md &lt;!-- Last on tablets --&gt;<br />
+            .first-lg &lt;!-- First on desktop --&gt;
+          </code>
+        </div>
+      </div>
+
+      <!-- Visibility Section -->
+      <div class="section" id="visibility">
+        <h2>Visibility Classes</h2>
+        <p>Show or hide elements at specific breakpoints:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Class Pattern</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>.show-*</code></td>
+              <td>Show element at breakpoint and up</td>
+            </tr>
+            <tr>
+              <td><code>.show-*-only</code></td>
+              <td>Show element only at specific breakpoint</td>
+            </tr>
+            <tr>
+              <td><code>.hide-*</code></td>
+              <td>Hide element at breakpoint and up</td>
+            </tr>
+            <tr>
+              <td><code>.hide-*-only</code></td>
+              <td>Hide element only at specific breakpoint</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Show Examples</h3>
+        <div class="code-example">
+          <code>
+            .show &lt;!-- Always visible --&gt;<br />
+            .show-xs &lt;!-- Visible on XS and up --&gt;<br />
+            .show-xs-only &lt;!-- Visible only on XS --&gt;<br />
+            .show-md &lt;!-- Visible on MD and up (hidden on XS, SM) --&gt;<br />
+            .show-lg-only &lt;!-- Visible only on LG --&gt;
+          </code>
+        </div>
+
+        <h3>Hide Examples</h3>
+        <div class="code-example">
+          <code>
+            .hide &lt;!-- Always hidden --&gt;<br />
+            .hide-xs &lt;!-- Hidden on XS and up --&gt;<br />
+            .hide-xs-only &lt;!-- Hidden only on XS --&gt;<br />
+            .hide-md &lt;!-- Hidden on MD and up --&gt;<br />
+            .hide-sm-only &lt;!-- Hidden only on SM --&gt;
+          </code>
+        </div>
+
+        <h3>Common Use Cases</h3>
+        <div class="code-example">
+          <code>
+            &lt;!-- Show different layouts on mobile vs desktop --&gt;<br />
+            &lt;div class="show-xs-only"&gt;<br />
+            &nbsp;&nbsp;&lt;!-- Mobile sidebar --&gt;<br />
+            &lt;/div&gt;<br />
+            &lt;div class="hide-xs"&gt;<br />
+            &nbsp;&nbsp;&lt;!-- Desktop navigation --&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+      </div>
+
+      <!-- Nesting Section -->
+      <div class="section" id="nesting">
+        <h2>Nesting Grids</h2>
+        <p>Create complex layouts by nesting rows and columns:</p>
+
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-row"&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-8"&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Nested grid --&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&lt;div class="ey-row"&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div
+            class="ey-column-xs-6"&gt;Nested Column 1&lt;/div&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div
+            class="ey-column-xs-6"&gt;Nested Column 2&lt;/div&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-4"&gt;Sidebar&lt;/div&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+
+        <div class="tip">
+          <strong>Tip:</strong> When nesting, the nested row's 12 columns are
+          relative to its parent column, not the entire page width.
+        </div>
+      </div>
+
+      <!-- Examples Section -->
+      <div class="section" id="examples">
+        <h2>Usage Examples</h2>
+
+        <h3>Example 1: Two-Column Layout</h3>
+        <p>50-50 split on desktop, stacked on mobile:</p>
+
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-row"&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-12 ey-column-md-6"&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;Left Column<br />
+            &nbsp;&nbsp;&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-12 ey-column-md-6"&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;Right Column<br />
+            &nbsp;&nbsp;&lt;/div&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+
+        <h3>Example 2: Sidebar Layout</h3>
+        <p>Main content with fixed sidebar:</p>
+
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-row"&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-12 ey-column-md-8"&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;Main Content<br />
+            &nbsp;&nbsp;&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-12 ey-column-md-4"&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;Sidebar<br />
+            &nbsp;&nbsp;&lt;/div&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+
+        <h3>Example 3: Three-Column Layout</h3>
+        <p>Responsive three-column layout:</p>
+
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-row"&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-12 ey-column-sm-6
+            ey-column-md-4"&gt;Column 1&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-12 ey-column-sm-6
+            ey-column-md-4"&gt;Column 2&lt;/div&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-12 ey-column-sm-6
+            ey-column-md-4"&gt;Column 3&lt;/div&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+
+        <h3>Example 4: Centered Content</h3>
+        <p>Centered content with max width:</p>
+
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-row center-xs"&gt;<br />
+            &nbsp;&nbsp;&lt;div class="ey-column-xs-12 ey-column-md-8"&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;Centered Content<br />
+            &nbsp;&nbsp;&lt;/div&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+      </div>
+
+      <!-- Best Practices Section -->
+      <div class="section" id="best-practices">
+        <h2>Best Practices</h2>
+
+        <h3>✅ Do</h3>
+        <ul>
+          <li>
+            Start with mobile first design using <code>ey-column-xs-*</code>
+          </li>
+          <li>Use meaningful class combinations for readability</li>
+          <li>Test layouts at all breakpoints</li>
+          <li>Use auto-width columns when appropriate</li>
+          <li>Nest grids for complex layouts</li>
+          <li>Use visibility classes for responsive hiding</li>
+          <li>Keep nesting depth reasonable (max 2-3 levels)</li>
+        </ul>
+
+        <h3>❌ Don't</h3>
+        <ul>
+          <li>Use hard-coded pixel widths on grid columns</li>
+          <li>Skip the <code>.ey-row</code> container</li>
+          <li>Use column classes without breakpoint prefix</li>
+          <li>Nest rows beyond 3 levels deep</li>
+          <li>Mix different grid systems</li>
+          <li>Override grid styles with inline CSS</li>
+          <li>Forget to test on mobile devices</li>
+        </ul>
+
+        <h3>Performance Tips</h3>
+        <ul>
+          <li>Minimize class combinations when possible</li>
+          <li>Use flexbox utilities efficiently</li>
+          <li>Avoid unnecessary nesting</li>
+          <li>Test layout performance on real devices</li>
+        </ul>
+
+        <h3>Accessibility Tips</h3>
+        <ul>
+          <li>Ensure content is readable at all breakpoints</li>
+          <li>Use semantic HTML in grid containers</li>
+          <li>Test keyboard navigation</li>
+          <li>Ensure sufficient color contrast</li>
+          <li>Use <code>role</code> attributes when needed</li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

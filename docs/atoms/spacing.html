@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spacing | Design System</title>
+    <link rel="stylesheet" href="../../dist/css/index.min.css" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #f8f9fa;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background-color: #263a46;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 16px 20px;
+      }
+
+      .logo {
+        font-size: 20px;
+        font-weight: 700;
+        color: white;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      header nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+
+      header nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+        font-size: 14px;
+      }
+
+      header nav a:hover {
+        color: #b08747;
+      }
+
+      .version-badge {
+        background-color: #b08747;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .sidebar {
+        top: 60px;
+        height: calc(100vh - 60px);
+      }
+
+      .main-container {
+        display: flex;
+        max-width: 1400px;
+        margin: 0 auto;
+        min-height: calc(100vh - 80px);
+      }
+
+      .content {
+        flex: 1;
+        padding: 50px 40px;
+        background-color: #f8f9fa;
+      }
+
+      .page-header {
+        margin-bottom: 50px;
+        background: linear-gradient(135deg, #263a46, #34556f);
+        color: white;
+        padding: 50px 40px;
+        border-radius: 8px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .page-header::after {
+        content: "🎨";
+        position: absolute;
+        right: 40px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 100px;
+        opacity: 0.08;
+      }
+
+      .page-header h1 {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .page-header p {
+        font-size: 18px;
+        opacity: 0.9;
+        max-width: 600px;
+      }
+
+      /* Token Sections */
+      .token-section {
+        margin-bottom: 50px;
+      }
+
+      .token-section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .token-section-header h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #263a46;
+      }
+
+      .token-badge {
+        background: linear-gradient(135deg, #b08747, #d4a574);
+        color: white;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .token-section-desc {
+        font-size: 15px;
+        color: #666;
+        margin-bottom: 24px;
+        line-height: 1.7;
+      }
+
+      .token-source {
+        font-size: 12px;
+        color: #999;
+        margin-bottom: 24px;
+        font-family: "SF Mono", Monaco, Consolas, monospace;
+      }
+
+      .token-source code {
+        background: #eee;
+        padding: 2px 8px;
+        border-radius: 4px;
+      }
+
+      /* Color Palette Grid */
+      .color-palette {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .color-group-label {
+        font-size: 16px;
+        font-weight: 700;
+        color: #263a46;
+        margin: 24px 0 12px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #e9ecef;
+      }
+
+      .color-group-label:first-child {
+        margin-top: 0;
+      }
+
+      .color-swatch {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #e9ecef;
+        background: white;
+        transition: all 0.2s;
+      }
+
+      .color-swatch:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        transform: translateY(-2px);
+      }
+
+      .color-swatch-preview {
+        height: 64px;
+        position: relative;
+      }
+
+      .color-swatch-info {
+        padding: 10px 12px;
+      }
+
+      .color-swatch-name {
+        font-size: 12px;
+        font-weight: 600;
+        color: #263a46;
+        margin-bottom: 2px;
+        word-break: break-all;
+      }
+
+      .color-swatch-value {
+        font-size: 11px;
+        color: #999;
+        font-family: "SF Mono", Monaco, Consolas, monospace;
+      }
+
+      /* Token Table */
+      .token-table-wrapper {
+        overflow-x: auto;
+        border-radius: 10px;
+        border: 1px solid #e9ecef;
+        background: white;
+      }
+
+      .token-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      .token-table th {
+        background: #263a46;
+        color: white;
+        text-align: left;
+        padding: 12px 16px;
+        font-weight: 600;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .token-table td {
+        padding: 10px 16px;
+        border-bottom: 1px solid #f0f2f5;
+        vertical-align: middle;
+      }
+
+      .token-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .token-table tr:hover td {
+        background: #f9fafb;
+      }
+
+      .token-name {
+        font-family: "SF Mono", Monaco, Consolas, monospace;
+        font-size: 12px;
+        color: #b08747;
+        font-weight: 500;
+      }
+
+      .token-value {
+        font-family: "SF Mono", Monaco, Consolas, monospace;
+        font-size: 12px;
+        color: #495057;
+      }
+
+      .token-preview {
+        display: inline-block;
+        vertical-align: middle;
+      }
+
+      .space-preview {
+        background: #b08747;
+        height: 12px;
+        border-radius: 2px;
+        display: inline-block;
+        min-width: 2px;
+      }
+
+      .radius-preview {
+        width: 40px;
+        height: 40px;
+        background: #e8eff2;
+        border: 2px solid #263a46;
+        display: inline-block;
+      }
+
+      .shadow-preview {
+        width: 60px;
+        height: 32px;
+        background: white;
+        border-radius: 6px;
+        display: inline-block;
+      }
+
+      .font-preview {
+        color: #263a46;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #263a46;
+        color: white;
+        padding: 40px;
+        margin-top: 50px;
+        text-align: center;
+        font-size: 13px;
+      }
+
+      footer a {
+        color: #b08747;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      footer a:hover {
+        color: #d4a574;
+      }
+
+      @media (max-width: 991px) {
+        .content {
+          padding: 30px 20px;
+        }
+
+        .page-header {
+          padding: 30px 20px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .content {
+          padding: 20px;
+        }
+
+        .page-header h1 {
+          font-size: 32px;
+        }
+
+        .page-header::after {
+          display: none;
+        }
+
+        .color-palette {
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        }
+      }
+
+      a:focus,
+      button:focus {
+        outline: 2px solid #b08747;
+        outline-offset: 2px;
+      }
+
+      .grid-demo {
+        margin: 30px 0;
+      }
+
+      .grid-demo .demo-row {
+        display: flex;
+        margin-bottom: 10px;
+        gap: 8px;
+      }
+
+      .grid-demo .demo-col {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+        background-color: #e8d4b8;
+        border: 1px solid #b08747;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #263a46;
+        flex: 1;
+      }
+
+      .grid-demo .demo-col.full {
+        flex: 0 0 100%;
+      }
+
+      .grid-demo .demo-col.half {
+        flex: 0 0 calc(50% - 4px);
+      }
+
+      .grid-demo .demo-col.third {
+        flex: 0 0 calc(33.333% - 5px);
+      }
+
+      .grid-demo .demo-col.quarter {
+        flex: 0 0 calc(25% - 6px);
+      }
+
+      .grid-demo .demo-col.sixth {
+        flex: 0 0 calc(16.666% - 7px);
+      }
+
+      .grid-demo .demo-col.two-third {
+        flex: 0 0 calc(66.666% - 4px);
+      }
+
+      .grid-demo .demo-col.three-quarter {
+        flex: 0 0 calc(75% - 6px);
+      }
+
+      .real-grid-demo {
+        margin: 20px 0;
+      }
+
+      .real-grid-demo .ey-row > div {
+        background-color: #e8d4b8;
+        border: 1px solid #b08747;
+        padding: 20px;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 4px;
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .real-grid-demo .ey-row > div:nth-child(2n) {
+        background-color: #f4d690;
+      }
+
+      .note,
+      .tip,
+      .warning {
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 4px;
+        border-left: 4px solid;
+      }
+
+      .note {
+        background-color: #e6f7ff;
+        border-left-color: #1890ff;
+        color: #0050b3;
+      }
+
+      .tip {
+        background-color: #f6ffed;
+        border-left-color: #52c41a;
+        color: #274e0f;
+      }
+
+      .warning {
+        background-color: #fff7e6;
+        border-left-color: #faad14;
+        color: #7d4e0f;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+
+      th {
+        background-color: #f5f7fa;
+        font-weight: 600;
+        color: #263a46;
+      }
+
+      tr:hover {
+        background-color: #f9f9f9;
+      }
+
+      .class-reference {
+        background-color: #f5f7fa;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 4px;
+        border-left: 3px solid #b08747;
+      }
+
+      .class-reference strong {
+        color: #263a46;
+        font-family: monospace;
+      }
+
+      .breakpoint-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin: 20px 0;
+      }
+
+      .breakpoint-card {
+        background: linear-gradient(135deg, #263a46, #34556f);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .breakpoint-card h4 {
+        margin: 0 0 10px 0;
+        font-size: 18px;
+      }
+
+      .breakpoint-card p {
+        margin: 0;
+        font-size: 12px;
+        opacity: 0.9;
+      }
+
+      .breakpoint-card .size {
+        color: #b08747;
+        font-weight: 600;
+        font-size: 14px;
+        margin-top: 10px;
+      }
+
+      .copy-btn {
+        background-color: #b08747;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        margin-left: 10px;
+      }
+
+      .copy-btn:hover {
+        background-color: #9d7a3a;
+      }
+
+      .spacing-demo {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+      }
+      .spacing-card {
+        background-color: #f5f7fa;
+        border: 1px solid #e9ecef;
+        padding: 15px;
+        border-radius: 6px;
+        font-family: monospace;
+        font-size: 12px;
+      }
+      .spacing-card strong {
+        color: #b08747;
+        display: block;
+        margin-bottom: 8px;
+      }
+    </style>
+  </head>
+
+  <body>
+     <!-- Page Header -->
+    <div class="page-header">
+      <h1>🎨 Spacings</h1>
+      <p>
+        The foundational visual primitives of the Etihad Design System — colors,
+        spacing, typography scales, breakpoints, borders, and shadows sourced
+        directly from SCSS variables and CSS custom properties.
+      </p>
+    </div>
+    <!-- Main Content -->
+    <main class="content">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>📏 Spacing Utilities</h1>
+        <p>
+          Consistent spacing classes for margins and padding across the design
+          system
+        </p>
+      </div>
+
+      <!-- Overview Section -->
+      <div class="section" id="overview">
+        <h2>Overview</h2>
+        <p>
+          The spacing utility classes provide a consistent way to apply margins
+          and padding across your components. These classes use a predefined
+          scale of spacing values that maintain visual consistency throughout
+          your application.
+        </p>
+
+        <h3>Key Features</h3>
+        <ul>
+          <li>
+            ✅ Consistent spacing scale (0, 4, 8, 12, 16, 24, 32, 40, 48, 64,
+            80, 88, 96)
+          </li>
+          <li>✅ Margin and padding utilities</li>
+          <li>✅ Side-specific controls (top, bottom, left, right, x, y)</li>
+          <li>✅ Easy-to-remember naming convention</li>
+          <li>✅ Responsive and flexible</li>
+        </ul>
+      </div>
+
+      <!-- Property Types Section -->
+      <div class="section" id="property">
+        <h2>Property Types</h2>
+        <p>There are two main property types for spacing utilities:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Description</th>
+              <th>Class Prefix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Margin</strong></td>
+              <td>Adds space outside an element</td>
+              <td><code>ey-margin--</code></td>
+            </tr>
+            <tr>
+              <td><strong>Padding</strong></td>
+              <td>Adds space inside an element</td>
+              <td><code>ey-padding--</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Examples</h3>
+        <div class="code-example">
+          <code>
+            &lt;!-- Margin on all sides --&gt;<br />
+            &lt;div class="ey-margin--40"&gt;margin 40 all&lt;/div&gt;<br />
+            <br />
+            &lt;!-- Padding on all sides --&gt;<br />
+            &lt;div class="ey-padding--40"&gt;padding 40 all&lt;/div&gt;
+          </code>
+        </div>
+      </div>
+
+      <!-- Sides Section -->
+      <div class="section" id="sides">
+        <h2>Sides</h2>
+        <p>Control which sides of an element receive spacing:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Side Modifier</th>
+              <th>Description</th>
+              <th>Example Class</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>__top--</code></td>
+              <td>Top side only</td>
+              <td><code>.ey-margin__top--32</code></td>
+            </tr>
+            <tr>
+              <td><code>__bottom--</code></td>
+              <td>Bottom side only</td>
+              <td><code>.ey-margin__bottom--32</code></td>
+            </tr>
+            <tr>
+              <td><code>__left--</code></td>
+              <td>Left side only</td>
+              <td><code>.ey-margin__left--32</code></td>
+            </tr>
+            <tr>
+              <td><code>__right--</code></td>
+              <td>Right side only</td>
+              <td><code>.ey-margin__right--32</code></td>
+            </tr>
+            <tr>
+              <td><code>__x--</code></td>
+              <td>Left and right</td>
+              <td><code>.ey-margin__x--32</code></td>
+            </tr>
+            <tr>
+              <td><code>__y--</code></td>
+              <td>Top and bottom</td>
+              <td><code>.ey-margin__y--32</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Side-Specific Examples</h3>
+        <div class="code-example">
+          <code>
+            &lt;!-- Specific sides --&gt;<br />
+            &lt;div class="ey-margin__top--32"&gt;Margin top 32px&lt;/div&gt;<br />
+            &lt;div class="ey-margin__x--16"&gt;Margin left and right
+            16px&lt;/div&gt;<br />
+            &lt;div class="ey-padding__y--24"&gt;Padding top and bottom
+            24px&lt;/div&gt;
+          </code>
+        </div>
+      </div>
+
+      <!-- Variables Section -->
+      <div class="section" id="variables">
+        <h2>Spacing Scale</h2>
+        <p>All spacing values follow this consistent scale:</p>
+
+        <div class="spacing-demo">
+          <div class="spacing-card"><strong>0</strong>0px</div>
+          <div class="spacing-card"><strong>4</strong>4px</div>
+          <div class="spacing-card"><strong>8</strong>8px</div>
+          <div class="spacing-card"><strong>12</strong>12px</div>
+          <div class="spacing-card"><strong>16</strong>16px</div>
+          <div class="spacing-card"><strong>24</strong>24px</div>
+          <div class="spacing-card"><strong>32</strong>32px</div>
+          <div class="spacing-card"><strong>40</strong>40px</div>
+          <div class="spacing-card"><strong>48</strong>48px</div>
+          <div class="spacing-card"><strong>64</strong>64px</div>
+          <div class="spacing-card"><strong>80</strong>80px</div>
+          <div class="spacing-card"><strong>88</strong>88px</div>
+          <div class="spacing-card"><strong>96</strong>96px</div>
+        </div>
+
+        <h3>Rationale</h3>
+        <p>
+          This spacing scale is based on a base unit of 4px, which allows for:
+        </p>
+        <ul>
+          <li>Harmonious visual rhythm</li>
+          <li>Consistency across the design system</li>
+          <li>Easy calculations and adjustments</li>
+          <li>Better alignment with common screen sizes</li>
+          <li>Flexibility for various layout needs</li>
+        </ul>
+      </div>
+
+      <!-- Margin Section -->
+      <div class="section" id="margin">
+        <h2>Margin Classes</h2>
+        <p>Apply margins to create space around elements:</p>
+
+        <h3>All Sides</h3>
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-margin--40"&gt;margin 40 all&lt;/div&gt;
+          </code>
+        </div>
+
+        <h3>Individual Sides</h3>
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-margin__top--32 ey-margin__right--16
+            ey-margin__bottom--16 ey-margin__left--16"&gt;<br />
+            &nbsp;&nbsp;margin top 32px, margin right 16px, margin bottom 16px,
+            margin left 16px<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+
+        <h3>Axis-Based</h3>
+        <div class="code-example">
+          <code>
+            &lt;!-- Horizontal spacing --&gt;<br />
+            &lt;div class="ey-margin__x--16"&gt;margin left and right
+            16px&lt;/div&gt;<br />
+            <br />
+            &lt;!-- Vertical spacing --&gt;<br />
+            &lt;div class="ey-margin__y--24"&gt;margin top and bottom
+            24px&lt;/div&gt;
+          </code>
+        </div>
+      </div>
+
+      <!-- Padding Section -->
+      <div class="section" id="padding">
+        <h2>Padding Classes</h2>
+        <p>Apply padding to create space inside elements:</p>
+
+        <h3>All Sides</h3>
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-padding--40"&gt;padding 40 all&lt;/div&gt;
+          </code>
+        </div>
+
+        <h3>Individual Sides</h3>
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-padding__top--32 ey-padding__right--16
+            ey-padding__bottom--16 ey-padding__left--16"&gt;<br />
+            &nbsp;&nbsp;padding top 32px, padding right 16px, padding bottom
+            16px, padding left 16px<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+
+        <h3>Axis-Based</h3>
+        <div class="code-example">
+          <code>
+            &lt;!-- Horizontal padding --&gt;<br />
+            &lt;div class="ey-padding__x--16"&gt;padding left and right
+            16px&lt;/div&gt;<br />
+            <br />
+            &lt;!-- Vertical padding --&gt;<br />
+            &lt;div class="ey-padding__y--24"&gt;padding top and bottom
+            24px&lt;/div&gt;
+          </code>
+        </div>
+      </div>
+
+      <!-- Examples Section -->
+      <div class="section" id="examples">
+        <h2>Common Usage Examples</h2>
+
+        <h3>Example 1: Card Component</h3>
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-padding--24"&gt;<br />
+            &nbsp;&nbsp;&lt;h3&gt;Card Title&lt;/h3&gt;<br />
+            &nbsp;&nbsp;&lt;p class="ey-margin__top--12"&gt;Card content goes
+            here&lt;/p&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+
+        <h3>Example 2: List Items</h3>
+        <div class="code-example">
+          <code>
+            &lt;ul&gt;<br />
+            &nbsp;&nbsp;&lt;li class="ey-padding__y--12 ey-padding__x--16
+            ey-margin__bottom--8"&gt;Item 1&lt;/li&gt;<br />
+            &nbsp;&nbsp;&lt;li class="ey-padding__y--12 ey-padding__x--16
+            ey-margin__bottom--8"&gt;Item 2&lt;/li&gt;<br />
+            &nbsp;&nbsp;&lt;li class="ey-padding__y--12
+            ey-padding__x--16"&gt;Item 3&lt;/li&gt;<br />
+            &lt;/ul&gt;
+          </code>
+        </div>
+
+        <h3>Example 3: Button Groups</h3>
+        <div class="code-example">
+          <code>
+            &lt;div class="ey-margin__x--8"&gt;<br />
+            &nbsp;&nbsp;&lt;button
+            class="ey-margin__right--8"&gt;Cancel&lt;/button&gt;<br />
+            &nbsp;&nbsp;&lt;button&gt;Submit&lt;/button&gt;<br />
+            &lt;/div&gt;
+          </code>
+        </div>
+
+        <h3>Example 4: Section Layout</h3>
+        <div class="code-example">
+          <code>
+            &lt;section class="ey-padding--40 ey-margin__bottom--32"&gt;<br />
+            &nbsp;&nbsp;&lt;h2 class="ey-margin__bottom--16"&gt;Section
+            Title&lt;/h2&gt;<br />
+            &nbsp;&nbsp;&lt;p class="ey-margin__bottom--24"&gt;Section
+            content...&lt;/p&gt;<br />
+            &lt;/section&gt;
+          </code>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer>
+        <p><strong>Etihad Element Design System</strong> v5.26.5 © 2026</p>
+        <p>
+          <a href="index.html">Home</a> •
+          <a href="docs.html">All Components</a> •
+          <a href="grid.html">Grid Documentation</a> • <a href="#">Support</a> •
+          <a href="#">Terms</a>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

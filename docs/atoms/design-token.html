@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Tokens | Design System</title>
+    <link rel="stylesheet" href="../../dist/css/index.min.css"/>
+  
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #f8f9fa;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background-color: #263a46;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 16px 20px;
+      }
+
+      .logo {
+        font-size: 20px;
+        font-weight: 700;
+        color: white;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      header nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+
+      header nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+        font-size: 14px;
+      }
+
+      header nav a:hover {
+        color: #b08747;
+      }
+
+      .version-badge {
+        background-color: #b08747;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .sidebar {
+        top: 60px;
+        height: calc(100vh - 60px);
+      }
+
+      .main-container {
+        display: flex;
+        max-width: 1400px;
+        margin: 0 auto;
+        min-height: calc(100vh - 80px);
+      }
+
+      .content {
+        flex: 1;
+        padding: 50px 40px;
+        background-color: #f8f9fa;
+      }
+
+      .page-header {
+        margin-bottom: 50px;
+        background: linear-gradient(135deg, #263a46, #34556f);
+        color: white;
+        padding: 50px 40px;
+        border-radius: 8px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .page-header::after {
+        content: "🎨";
+        position: absolute;
+        right: 40px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 100px;
+        opacity: 0.08;
+      }
+
+      .page-header h1 {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .page-header p {
+        font-size: 18px;
+        opacity: 0.9;
+        max-width: 600px;
+      }
+
+      /* Token Sections */
+      .token-section {
+        margin-bottom: 50px;
+      }
+
+      .token-section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .token-section-header h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #263a46;
+      }
+
+      .token-badge {
+        background: linear-gradient(135deg, #b08747, #d4a574);
+        color: white;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .token-section-desc {
+        font-size: 15px;
+        color: #666;
+        margin-bottom: 24px;
+        line-height: 1.7;
+      }
+
+      .token-source {
+        font-size: 12px;
+        color: #999;
+        margin-bottom: 24px;
+        font-family: "SF Mono", Monaco, Consolas, monospace;
+      }
+
+      .token-source code {
+        background: #eee;
+        padding: 2px 8px;
+        border-radius: 4px;
+      }
+
+      /* Color Palette Grid */
+      .color-palette {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .color-group-label {
+        font-size: 16px;
+        font-weight: 700;
+        color: #263a46;
+        margin: 24px 0 12px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #e9ecef;
+      }
+
+      .color-group-label:first-child {
+        margin-top: 0;
+      }
+
+      .color-swatch {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #e9ecef;
+        background: white;
+        transition: all 0.2s;
+      }
+
+      .color-swatch:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        transform: translateY(-2px);
+      }
+
+      .color-swatch-preview {
+        height: 64px;
+        position: relative;
+      }
+
+      .color-swatch-info {
+        padding: 10px 12px;
+      }
+
+      .color-swatch-name {
+        font-size: 12px;
+        font-weight: 600;
+        color: #263a46;
+        margin-bottom: 2px;
+        word-break: break-all;
+      }
+
+      .color-swatch-value {
+        font-size: 11px;
+        color: #999;
+        font-family: "SF Mono", Monaco, Consolas, monospace;
+      }
+
+      /* Token Table */
+      .token-table-wrapper {
+        overflow-x: auto;
+        border-radius: 10px;
+        border: 1px solid #e9ecef;
+        background: white;
+      }
+
+      .token-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      .token-table th {
+        background: #263a46;
+        color: white;
+        text-align: left;
+        padding: 12px 16px;
+        font-weight: 600;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .token-table td {
+        padding: 10px 16px;
+        border-bottom: 1px solid #f0f2f5;
+        vertical-align: middle;
+      }
+
+      .token-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .token-table tr:hover td {
+        background: #f9fafb;
+      }
+
+      .token-name {
+        font-family: "SF Mono", Monaco, Consolas, monospace;
+        font-size: 12px;
+        color: #b08747;
+        font-weight: 500;
+      }
+
+      .token-value {
+        font-family: "SF Mono", Monaco, Consolas, monospace;
+        font-size: 12px;
+        color: #495057;
+      }
+
+      .token-preview {
+        display: inline-block;
+        vertical-align: middle;
+      }
+
+      .space-preview {
+        background: #b08747;
+        height: 12px;
+        border-radius: 2px;
+        display: inline-block;
+        min-width: 2px;
+      }
+
+      .radius-preview {
+        width: 40px;
+        height: 40px;
+        background: #e8eff2;
+        border: 2px solid #263a46;
+        display: inline-block;
+      }
+
+      .shadow-preview {
+        width: 60px;
+        height: 32px;
+        background: white;
+        border-radius: 6px;
+        display: inline-block;
+      }
+
+      .font-preview {
+        color: #263a46;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #263a46;
+        color: white;
+        padding: 40px;
+        margin-top: 50px;
+        text-align: center;
+        font-size: 13px;
+      }
+
+      footer a {
+        color: #b08747;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      footer a:hover {
+        color: #d4a574;
+      }
+
+      @media (max-width: 991px) {
+        .content {
+          padding: 30px 20px;
+        }
+
+        .page-header {
+          padding: 30px 20px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .content {
+          padding: 20px;
+        }
+
+        .page-header h1 {
+          font-size: 32px;
+        }
+
+        .page-header::after {
+          display: none;
+        }
+
+        .color-palette {
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        }
+      }
+
+      a:focus,
+      button:focus {
+        outline: 2px solid #b08747;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1>🎨 Design Tokens</h1>
+      <p>
+        The foundational visual primitives of the Etihad Design System — colors,
+        spacing, typography scales, breakpoints, borders, and shadows sourced
+        directly from SCSS variables and CSS custom properties.
+      </p>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SPACING -->
+    <!-- ============================================ -->
+    <div class="token-section" id="spacing">
+      <div class="token-section-header">
+        <h2>Spacing</h2>
+        <span class="token-badge">SCSS Variables</span>
+      </div>
+      <p class="token-section-desc">
+        A consistent spatial scale used across all components for padding,
+        margin, and gap. Naming follows the convention
+        <code>$var-space-{value}</code> where the suffix is 10× the pixel value.
+      </p>
+      <div class="token-source">
+        Source: <code>src/core/settings/_variables.scss</code>
+      </div>
+
+      <div class="token-table-wrapper">
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Value</th>
+              <th>Preview</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="token-name">$var-space-00</td>
+              <td class="token-value">0</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-space-20</td>
+              <td class="token-value">2px</td>
+              <td><span class="space-preview" style="width: 2px"></span></td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-space-40</td>
+              <td class="token-value">4px</td>
+              <td><span class="space-preview" style="width: 4px"></span></td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-space-60</td>
+              <td class="token-value">6px</td>
+              <td><span class="space-preview" style="width: 6px"></span></td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-space-80</td>
+              <td class="token-value">8px</td>
+              <td><span class="space-preview" style="width: 8px"></span></td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-space-100</td>
+              <td class="token-value">10px</td>
+              <td><span class="space-preview" style="width: 10px"></span></td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-space-120</td>
+              <td class="token-value">12px</td>
+              <td><span class="space-preview" style="width: 12px"></span></td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-space-160</td>
+              <td class="token-value">16px</td>
+              <td><span class="space-preview" style="width: 16px"></span></td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-space-200</td>
+              <td class="token-value">20px</td>
+              <td><span class="space-preview" style="width: 20px"></span></td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-space-240</td>
+              <td class="token-value">24px</td>
+              <td><span class="space-preview" style="width: 24px"></span></td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-space-320</td>
+              <td class="token-value">32px</td>
+              <td><span class="space-preview" style="width: 32px"></span></td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-space-400</td>
+              <td class="token-value">40px</td>
+              <td><span class="space-preview" style="width: 40px"></span></td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-space-480</td>
+              <td class="token-value">48px</td>
+              <td><span class="space-preview" style="width: 48px"></span></td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-space-640</td>
+              <td class="token-value">64px</td>
+              <td><span class="space-preview" style="width: 64px"></span></td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-space-800</td>
+              <td class="token-value">80px</td>
+              <td><span class="space-preview" style="width: 80px"></span></td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-space-960</td>
+              <td class="token-value">96px</td>
+              <td><span class="space-preview" style="width: 96px"></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- ============================================ -->
+    <!-- TYPOGRAPHY -->
+    <!-- ============================================ -->
+    <div class="token-section" id="typography">
+      <div class="token-section-header">
+        <h2>Typography</h2>
+        <span class="token-badge">SCSS Variables</span>
+      </div>
+      <p class="token-section-desc">
+        Type scale tokens for headings and body text. The font family is
+        <strong>EtihadAltis</strong> with five weights: Light, Book, Text,
+        Medium, and Bold.
+      </p>
+      <div class="token-source">
+        Source: <code>src/core/settings/_variables.scss</code>
+      </div>
+
+      <div class="token-table-wrapper" style="margin-bottom: 32px">
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th>Font Weight</th>
+              <th>SCSS Variable</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-preview" style="font-weight: 300">Light</td>
+              <td class="token-name">$var-font-light</td>
+              <td class="token-value">"Light"</td>
+            </tr>
+            <tr>
+              <td class="font-preview" style="font-weight: 400">Book</td>
+              <td class="token-name">$var-font-book</td>
+              <td class="token-value">"Book"</td>
+            </tr>
+            <tr>
+              <td class="font-preview" style="font-weight: 450">Text</td>
+              <td class="token-name">$var-font-text</td>
+              <td class="token-value">"Text"</td>
+            </tr>
+            <tr>
+              <td class="font-preview" style="font-weight: 500">Medium</td>
+              <td class="token-name">$var-font-medium</td>
+              <td class="token-value">"Medium"</td>
+            </tr>
+            <tr>
+              <td class="font-preview" style="font-weight: 700">Bold</td>
+              <td class="token-name">$var-font-bold</td>
+              <td class="token-value">"Bold"</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="token-table-wrapper" style="margin-bottom: 32px">
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th>Heading</th>
+              <th>Desktop Size / Line-height</th>
+              <th>Mobile Size / Line-height</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td
+                class="font-preview"
+                style="font-size: 20px; font-weight: 700"
+              >
+                H1
+              </td>
+              <td class="token-value">60px / 80px</td>
+              <td class="token-value">32px / 48px</td>
+            </tr>
+            <tr>
+              <td
+                class="font-preview"
+                style="font-size: 18px; font-weight: 700"
+              >
+                H2
+              </td>
+              <td class="token-value">48px / 64px</td>
+              <td class="token-value">28px / 40px</td>
+            </tr>
+            <tr>
+              <td
+                class="font-preview"
+                style="font-size: 17px; font-weight: 700"
+              >
+                H3
+              </td>
+              <td class="token-value">40px / 48px</td>
+              <td class="token-value">24px / 32px</td>
+            </tr>
+            <tr>
+              <td
+                class="font-preview"
+                style="font-size: 16px; font-weight: 700"
+              >
+                H4
+              </td>
+              <td class="token-value">32px / 40px</td>
+              <td class="token-value">22px / 32px</td>
+            </tr>
+            <tr>
+              <td
+                class="font-preview"
+                style="font-size: 15px; font-weight: 700"
+              >
+                H5
+              </td>
+              <td class="token-value">24px / 32px</td>
+              <td class="token-value">20px / 24px</td>
+            </tr>
+            <tr>
+              <td
+                class="font-preview"
+                style="font-size: 14px; font-weight: 700"
+              >
+                H6
+              </td>
+              <td class="token-value">20px / 24px</td>
+              <td class="token-value">18px / 24px</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="token-table-wrapper">
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th>Body Style</th>
+              <th>Size</th>
+              <th>Line-height</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-preview">Body Large</td>
+              <td class="token-value">18px</td>
+              <td class="token-value">24px</td>
+            </tr>
+            <tr>
+              <td class="font-preview">Body Medium</td>
+              <td class="token-value">16px</td>
+              <td class="token-value">24px</td>
+            </tr>
+            <tr>
+              <td class="font-preview">Body Small</td>
+              <td class="token-value">14px</td>
+              <td class="token-value">20px</td>
+            </tr>
+            <tr>
+              <td class="font-preview">Body XS</td>
+              <td class="token-value">12px</td>
+              <td class="token-value">16px</td>
+            </tr>
+            <tr>
+              <td class="font-preview">Body XXS</td>
+              <td class="token-value">10px</td>
+              <td class="token-value">13px</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- BREAKPOINTS -->
+    <!-- ============================================ -->
+    <div class="token-section" id="breakpoints">
+      <div class="token-section-header">
+        <h2>Breakpoints</h2>
+        <span class="token-badge">SCSS Variables</span>
+      </div>
+      <p class="token-section-desc">
+        Responsive breakpoints that define the grid system's adaptive layout.
+        Use the corresponding media query variables for consistency.
+      </p>
+      <div class="token-source">
+        Source: <code>src/core/settings/_variables.scss</code>
+      </div>
+
+      <div class="token-table-wrapper">
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Value</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="token-name">$var-xs-small</td>
+              <td class="token-value">360px</td>
+              <td>XS-Small max width</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-xs-max</td>
+              <td class="token-value">576px</td>
+              <td>XS max width</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-sm-max</td>
+              <td class="token-value">992px</td>
+              <td>SM max width</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-md-max</td>
+              <td class="token-value">1200px</td>
+              <td>MD max width</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-lg-max</td>
+              <td class="token-value">1400px</td>
+              <td>LG max width</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="token-table-wrapper" style="margin-top: 24px">
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th>Media Query Variable</th>
+              <th>Range</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="token-name">$breakpoint-xs-only</td>
+              <td class="token-value">max-width: 576px</td>
+            </tr>
+            <tr>
+              <td class="token-name">$breakpoint-sm-up</td>
+              <td class="token-value">min-width: 577px</td>
+            </tr>
+            <tr>
+              <td class="token-name">$breakpoint-sm-only</td>
+              <td class="token-value">577px → 992px</td>
+            </tr>
+            <tr>
+              <td class="token-name">$breakpoint-md-up</td>
+              <td class="token-value">min-width: 993px</td>
+            </tr>
+            <tr>
+              <td class="token-name">$breakpoint-md-only</td>
+              <td class="token-value">993px → 1200px</td>
+            </tr>
+            <tr>
+              <td class="token-name">$breakpoint-lg-up</td>
+              <td class="token-value">min-width: 1201px</td>
+            </tr>
+            <tr>
+              <td class="token-name">$breakpoint-lg-only</td>
+              <td class="token-value">1201px → 1400px</td>
+            </tr>
+            <tr>
+              <td class="token-name">$breakpoint-xl-up</td>
+              <td class="token-value">min-width: 1401px</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="token-table-wrapper" style="margin-top: 24px">
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th>Container Margins</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="token-name">$var-container-xs-margin</td>
+              <td class="token-value">16px</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-container-sm-margin</td>
+              <td class="token-value">24px</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-container-md-margin</td>
+              <td class="token-value">32px</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-container-lg-margin</td>
+              <td class="token-value">64px</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- BORDERS & RADIUS -->
+    <!-- ============================================ -->
+    <div class="token-section" id="borders">
+      <div class="token-section-header">
+        <h2>Borders &amp; Radius</h2>
+        <span class="token-badge">SCSS Variables</span>
+      </div>
+      <p class="token-section-desc">
+        Border width and radius tokens used for cards, buttons, inputs, modals,
+        and other interactive surfaces.
+      </p>
+      <div class="token-source">
+        Source: <code>src/core/settings/_variables.scss</code>
+      </div>
+
+      <div class="token-table-wrapper" style="margin-bottom: 32px">
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="token-name">$var-border-width-0</td>
+              <td class="token-value">0</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-border-width-10</td>
+              <td class="token-value">1px</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-border-width-20</td>
+              <td class="token-value">2px</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-border-width-30</td>
+              <td class="token-value">3px</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="token-table-wrapper">
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Value</th>
+              <th>Preview</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="token-name">$var-border-radius-00</td>
+              <td class="token-value">0</td>
+              <td>
+                <span class="radius-preview" style="border-radius: 0"></span>
+              </td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-border-radius-40</td>
+              <td class="token-value">4px</td>
+              <td>
+                <span class="radius-preview" style="border-radius: 4px"></span>
+              </td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-border-radius-80</td>
+              <td class="token-value">8px</td>
+              <td>
+                <span class="radius-preview" style="border-radius: 8px"></span>
+              </td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-border-radius-120</td>
+              <td class="token-value">12px</td>
+              <td>
+                <span class="radius-preview" style="border-radius: 12px"></span>
+              </td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-border-radius-160</td>
+              <td class="token-value">16px</td>
+              <td>
+                <span class="radius-preview" style="border-radius: 16px"></span>
+              </td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-border-radius-200</td>
+              <td class="token-value">20px</td>
+              <td>
+                <span class="radius-preview" style="border-radius: 20px"></span>
+              </td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-border-radius-240</td>
+              <td class="token-value">24px</td>
+              <td>
+                <span class="radius-preview" style="border-radius: 24px"></span>
+              </td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-border-radius-full</td>
+              <td class="token-value">50%</td>
+              <td>
+                <span class="radius-preview" style="border-radius: 50%"></span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- ============================================ -->
+    <!-- SHADOWS -->
+    <!-- ============================================ -->
+    <div class="token-section" id="shadows">
+      <div class="token-section-header">
+        <h2>Shadows</h2>
+        <span class="token-badge">SCSS Variables</span>
+      </div>
+      <p class="token-section-desc">
+        Elevation tokens used to create depth and visual hierarchy. Applied to
+        cards, modals, dropdowns, and sticky elements.
+      </p>
+      <div class="token-source">
+        Source: <code>src/core/settings/_variables.scss</code>
+      </div>
+
+      <div class="token-table-wrapper">
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Value</th>
+              <th>Preview</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="token-name">$var-shadow</td>
+              <td class="token-value">0 0 8px rgba(0,0,0,0.12)</td>
+              <td>
+                <span
+                  class="shadow-preview"
+                  style="box-shadow: 0 0 8px rgba(0, 0, 0, 0.12)"
+                ></span>
+              </td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-shadow-raised</td>
+              <td class="token-value">0 6px 24px 0 rgba(0,0,0,0.08)</td>
+              <td>
+                <span
+                  class="shadow-preview"
+                  style="box-shadow: 0 6px 24px 0 rgba(0, 0, 0, 0.08)"
+                ></span>
+              </td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-shadow-overlay</td>
+              <td class="token-value">0 0 1px rgba(0,0,0,0.31)</td>
+              <td>
+                <span
+                  class="shadow-preview"
+                  style="box-shadow: 0 0 1px rgba(0, 0, 0, 0.31)"
+                ></span>
+              </td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-shadow-overlay-1</td>
+              <td class="token-value">0 16px 20px 0 rgba(0,0,0,0.32)</td>
+              <td>
+                <span
+                  class="shadow-preview"
+                  style="box-shadow: 0 16px 20px 0 rgba(0, 0, 0, 0.32)"
+                ></span>
+              </td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-shadow-overlay-sticky</td>
+              <td class="token-value">0 10px 8px -10px rgba(0,0,0,0.08)</td>
+              <td>
+                <span
+                  class="shadow-preview"
+                  style="box-shadow: 0 10px 8px -10px rgba(0, 0, 0, 0.08)"
+                ></span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SIZING -->
+    <!-- ============================================ -->
+    <div class="token-section" id="sizing">
+      <div class="token-section-header">
+        <h2>Sizing</h2>
+        <span class="token-badge">SCSS Variables</span>
+      </div>
+      <p class="token-section-desc">
+        Component sizing tokens, animation timing, and other miscellaneous
+        design values used across the system.
+      </p>
+      <div class="token-source">
+        Source: <code>src/core/settings/_variables.scss</code>
+      </div>
+
+      <div class="token-table-wrapper" style="margin-bottom: 32px">
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Value</th>
+              <th>Usage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="token-name">$ey-grid-columns-default</td>
+              <td class="token-value">12</td>
+              <td>Grid columns</td>
+            </tr>
+            <tr>
+              <td class="token-name">$ey-grid-gutter</td>
+              <td class="token-value">8px</td>
+              <td>Grid gutter width</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-btn-height-normal</td>
+              <td class="token-value">40px</td>
+              <td>Default button height</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-btn-height-large</td>
+              <td class="token-value">48px</td>
+              <td>Large button height</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-input-field-height</td>
+              <td class="token-value">40px</td>
+              <td>Input field height</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-container-lg-width</td>
+              <td class="token-value">1280px</td>
+              <td>Large container width</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-container-md-width</td>
+              <td class="token-value">850px</td>
+              <td>Medium container width</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="token-table-wrapper" style="margin-bottom: 32px">
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Value</th>
+              <th>Usage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="token-name">$var-modal-width-default</td>
+              <td class="token-value">960px</td>
+              <td>Default modal</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-modal-width-large</td>
+              <td class="token-value">1076px</td>
+              <td>Large modal</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-modal-width-medium</td>
+              <td class="token-value">650px</td>
+              <td>Medium modal</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-modal-width-small</td>
+              <td class="token-value">450px</td>
+              <td>Small modal</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-animation-fade-time</td>
+              <td class="token-value">1s</td>
+              <td>Fade animation duration</td>
+            </tr>
+            <tr>
+              <td class="token-name">$var-modal-blur</td>
+              <td class="token-value">6px</td>
+              <td>Modal backdrop blur</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="token-table-wrapper">
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th>Aspect Ratio</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="token-name">1-1</td>
+              <td class="token-value">1 : 1</td>
+            </tr>
+            <tr>
+              <td class="token-name">4-3</td>
+              <td class="token-value">4 : 3</td>
+            </tr>
+            <tr>
+              <td class="token-name">16-9</td>
+              <td class="token-value">16 : 9</td>
+            </tr>
+            <tr>
+              <td class="token-name">5-2</td>
+              <td class="token-value">5 : 2</td>
+            </tr>
+            <tr>
+              <td class="token-name">3-4</td>
+              <td class="token-value">3 : 4</td>
+            </tr>
+            <tr>
+              <td class="token-name">2-3</td>
+              <td class="token-value">2 : 3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

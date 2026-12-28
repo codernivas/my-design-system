@@ -1,0 +1,11 @@
+:root,
+[data-theme="light"] {
+  --ey-color-chips-text: green;
+
+  //divider
+  --ey-color-divider-color-dashed: var(--ey-color-neutral-100);
+  --ey-color-divider-border: var(--ey-color-neutral-100);
+  --ey-color-divider-horizontal: var(--ey-color-dark-blue-300);
+  --ey-color-card-border: var(--ey-color-dark-blue-200);
+  --ey-color-input-border-default: var(--ey-color-neutral-100);
+}
